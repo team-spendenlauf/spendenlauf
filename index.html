@@ -471,7 +471,7 @@
     <div class="header-inner">
       <div>
         <h1>Spendenlauf – Live-Portal</h1>
-        <p>3,7 km pro Runde &bull; 3 Stunden Laufzeit &bull; nur ganze Runden</p>
+        <p>3,68 km pro Runde &bull; 3 Stunden Laufzeit &bull; nur ganze Runden</p>
       </div>
       <div id="authHeaderStatus" style="font-size:0.84rem; opacity:0.9;"></div>
     </div>
@@ -510,7 +510,7 @@
         </div>
         <div class="stat-box">
           <div class="stat-label">Gesamtkilometer</div>
-          <div class="stat-value" id="statKm">0,0 km</div>
+          <div class="stat-value" id="statKm">0,00 km</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">Gesamtrunden</div>
@@ -829,9 +829,9 @@ const firebaseConfig = {
 
 // Initialize Firebase
 
-    const KM_PER_LAP = 3.7;
+    const KM_PER_LAP = 3.68;
     const eurFmt = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" });
-    const kmFmt = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const kmFmt = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
     const isConfigured = !String(firebaseConfig.apiKey || "").startsWith("DEIN_");
     let app, auth, db;
@@ -1704,7 +1704,7 @@ const firebaseConfig = {
         rows.push([
           r.name,
           r.laps,
-          (r.laps * KM_PER_LAP).toFixed(1).replace(".", ","),
+          (r.laps * KM_PER_LAP).toFixed(2).replace(".", ","),
           ds.count,
           ds.sum.toFixed(2).replace(".", ",")
         ]);

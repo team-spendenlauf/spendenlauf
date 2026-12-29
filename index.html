@@ -46,7 +46,6 @@
       padding: 18px 16px 56px;
     }
 
-    /* Header */
     header {
       background: linear-gradient(135deg, #0f766e 0%, #115e59 55%, #134e4a 100%);
       color: #fff;
@@ -84,12 +83,14 @@
       backdrop-filter: blur(4px);
     }
 
-    /* Navigation Tabs */
     .tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
       margin: 18px 0;
+    }
+    .tabs.is-public {
+      grid-template-columns: repeat(2, 1fr);
     }
     .tab-btn {
       border: 1px solid var(--border);
@@ -114,7 +115,6 @@
     .panel { display: none; }
     .panel.active { display: block; }
 
-    /* Cards */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -133,7 +133,6 @@
       font-size: 1rem;
     }
 
-    /* Stats */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -146,8 +145,6 @@
       border-radius: var(--radius);
       padding: 16px 18px;
       box-shadow: var(--shadow);
-      position: relative;
-      overflow: hidden;
     }
     .stat-box.stat-hero {
       background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
@@ -161,9 +158,7 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
-    .stat-box.stat-hero .stat-label {
-      color: rgba(255, 255, 255, 0.82);
-    }
+    .stat-box.stat-hero .stat-label { color: rgba(255, 255, 255, 0.82); }
     .stat-value {
       font-size: 1.6rem;
       font-weight: 800;
@@ -172,9 +167,7 @@
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.02em;
     }
-    .stat-box.stat-hero .stat-value {
-      color: #fff;
-    }
+    .stat-box.stat-hero .stat-value { color: #fff; }
 
     .refresh-bar {
       display: flex;
@@ -193,7 +186,6 @@
       flex-wrap: wrap;
     }
 
-    /* Podium Section (Top 3 Frauen & Männer) */
     .podium-header {
       display: flex;
       flex-wrap: wrap;
@@ -274,7 +266,6 @@
       border-radius: 11px;
       border: 1px solid var(--border);
       background: #fafcfb;
-      transition: transform 0.12s ease;
     }
     .rank-row.rank-1 {
       background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
@@ -342,15 +333,8 @@
       flex-shrink: 0;
       font-variant-numeric: tabular-nums;
     }
-    .rank-laps {
-      font-weight: 800;
-      font-size: 0.96rem;
-      color: var(--text);
-    }
-    .rank-km {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
+    .rank-laps { font-weight: 800; font-size: 0.96rem; color: var(--text); }
+    .rank-km { font-size: 0.8rem; color: var(--muted); }
 
     .category-note {
       margin: 0 12px 12px;
@@ -380,7 +364,6 @@
       margin-top: 1px;
     }
 
-    /* Fallback Live Podium (when no manual winners set) */
     .podium-fallback {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -397,7 +380,6 @@
     .fallback-2 { border-color: #cbd5e1; background: #f8fafc; }
     .fallback-3 { border-color: #fdba74; background: #fff7ed; }
 
-    /* Controls & Forms */
     .controls-row {
       display: flex;
       flex-wrap: wrap;
@@ -445,10 +427,7 @@
     }
     .orga-podium-box.box-women { border-color: var(--women-border); background: #fffbfd; }
     .orga-podium-box.box-men { border-color: var(--men-border); background: #f8fefe; }
-    .orga-podium-box h4 {
-      margin: 0 0 12px;
-      font-size: 0.96rem;
-    }
+    .orga-podium-box h4 { margin: 0 0 12px; font-size: 0.96rem; }
     .box-women h4 { color: var(--women-accent); }
     .box-men h4 { color: var(--men-accent); }
 
@@ -498,53 +477,6 @@
     .btn-danger:hover:not(:disabled) { background: #991b1b; }
     .btn-sm { padding: 6px 10px; font-size: 0.82rem; }
 
-    .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-    .pill {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .pill.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    /* Donation List */
-    .donation-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-    .donation-item {
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--primary);
-      border-radius: 10px;
-      padding: 12px 15px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      background: #fff;
-    }
-    .donation-item.is-flat {
-      border-left-color: #64748b;
-    }
-    .donation-text { font-size: 0.95rem; }
-    .donation-sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
-    .donation-sum {
-      font-weight: 800;
-      color: var(--primary);
-      white-space: nowrap;
-      font-size: 1.02rem;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Runner Laps List */
     .runner-row {
       display: flex;
       align-items: center;
@@ -596,7 +528,6 @@
     .badge-btn { cursor: pointer; border: 1px solid transparent; }
     .badge-btn:hover { border-color: currentColor; }
 
-    /* Tables */
     .table-wrap { overflow-x: auto; }
     table {
       width: 100%;
@@ -677,8 +608,8 @@
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
       .podium-categories, .podium-fallback { grid-template-columns: 1fr; }
       .tabs { grid-template-columns: repeat(2, 1fr); }
+      .tabs.is-public { grid-template-columns: repeat(2, 1fr); }
       .form-row-2, .choice-grid { grid-template-columns: 1fr; }
-      .donation-item { flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
@@ -703,10 +634,10 @@
       Die Datenbank wurde noch nicht initialisiert. Bitte melde dich im <strong>Orga-Bereich</strong> an und klicke auf <strong>„Datenbank initialisieren“</strong>.
     </div>
 
-    <nav class="tabs" role="tablist">
+    <nav class="tabs is-public" id="mainTabs" role="tablist">
       <button class="tab-btn active" data-tab="overview">Live-Übersicht</button>
-      <button class="tab-btn" data-tab="laps">Runden eintragen</button>
-      <button class="tab-btn" data-tab="donate">Spende eintragen</button>
+      <button class="tab-btn" data-tab="laps" id="lapsTabBtn" style="display:none;">Runden eintragen</button>
+      <button class="tab-btn" data-tab="donate" id="donateTabBtn" style="display:none;">Spende eintragen</button>
       <button class="tab-btn" data-tab="orga">Orga-Bereich</button>
     </nav>
 
@@ -750,26 +681,12 @@
         <div id="podiumContainer"></div>
         <p id="tieNote" class="muted mt-8 mb-0" style="display:none;"></p>
       </div>
-
-      <div class="card">
-        <h2>Öffentliche Spenden-Übersicht</h2>
-        <div class="controls-row">
-          <input type="text" id="publicDonationSearch" placeholder="Suche nach Sponsor oder Läufer …" style="flex:1; min-width:200px;" />
-          <div class="filter-pills">
-            <button class="pill active" data-filter="all">Alle</button>
-            <button class="pill" data-filter="per_lap">Pro Runde</button>
-            <button class="pill" data-filter="flat">Pauschal</button>
-          </div>
-        </div>
-        <div id="publicDonationList" class="donation-list"></div>
-        <p id="privateDonationHint" class="muted mt-8 mb-0"></p>
-      </div>
     </section>
 
-    <!-- TAB 2: RUNDEN EINTRAGEN -->
+    <!-- TAB 2: RUNDEN EINTRAGEN (NUR ORGA) -->
     <section id="tab-laps" class="panel">
       <div class="card">
-        <h2>Neuen Läufer anlegen</h2>
+        <h2>Neuen Läufer anlegen (nur Orga)</h2>
         <form id="addRunnerForm">
           <div class="form-row-2">
             <div class="form-group">
@@ -795,11 +712,11 @@
       </div>
     </section>
 
-    <!-- TAB 3: SPENDE EINTRAGEN -->
+    <!-- TAB 3: SPENDE EINTRAGEN (NUR ORGA) -->
     <section id="tab-donate" class="panel">
       <div class="card">
-        <h2>Spende eintragen</h2>
-        <p class="muted" style="margin-top:0;">Für Zusagen vorab oder direkt vor Ort (Einwurf in die Spendenbox oder PayPal).</p>
+        <h2>Spende eintragen (nur Orga)</h2>
+        <p class="muted" style="margin-top:0;">Einzelne Spenden sind ausschließlich im Orga-Bereich sichtbar. Öffentlich wird nur die automatisch aktualisierte Gesamtspendensumme angezeigt.</p>
         <form id="addDonationForm">
           <div class="form-group">
             <label for="sponsorName">Name des Sponsors *</label>
@@ -844,20 +761,20 @@
           </div>
 
           <div class="form-group">
-            <label>Sichtbarkeit in der öffentlichen Liste *</label>
+            <label>Interne Markierung (für CSV / späteren Modus)</label>
             <div class="choice-grid">
-              <label class="choice-card selected" id="visPublicCard">
-                <input type="radio" name="donationVisibility" value="public" checked />
-                <div>
-                  <div class="choice-title">Öffentlich</div>
-                  <div class="choice-desc">Erscheint in der Live-Übersicht</div>
-                </div>
-              </label>
-              <label class="choice-card" id="visPrivateCard">
-                <input type="radio" name="donationVisibility" value="private" />
+              <label class="choice-card selected" id="visPrivateCard">
+                <input type="radio" name="donationVisibility" value="private" checked />
                 <div>
                   <div class="choice-title">Nicht öffentlich</div>
-                  <div class="choice-desc">Name nur im Orga-Bereich sichtbar; zählt zur Gesamtsumme</div>
+                  <div class="choice-desc">Standard: bleibt intern</div>
+                </div>
+              </label>
+              <label class="choice-card" id="visPublicCard">
+                <input type="radio" name="donationVisibility" value="public" />
+                <div>
+                  <div class="choice-title">Öffentlich markiert</div>
+                  <div class="choice-desc">Aktuell trotzdem ausgeblendet</div>
                 </div>
               </label>
             </div>
@@ -907,7 +824,6 @@
           </div>
         </div>
 
-        <!-- NEUE PODIUM-VERWALTUNG -->
         <div class="card">
           <h3>Top 3 Frauen &amp; Top 3 Männer festlegen</h3>
           <p class="muted" style="margin-top:0;">
@@ -982,7 +898,8 @@
         </div>
 
         <div class="card">
-          <h3>Alle Spenden (öffentlich &amp; nicht öffentlich)</h3>
+          <h3>Alle Spenden (nur für Orga sichtbar)</h3>
+          <p class="muted" style="margin-top:0;">Einzelne Spenden sind für Besucher komplett ausgeblendet und serverseitig gesperrt.</p>
           <div class="table-wrap">
             <table>
               <thead>
@@ -991,7 +908,7 @@
                   <th>Bedingung</th>
                   <th>Läufer</th>
                   <th class="num">Aktueller Betrag</th>
-                  <th>Sichtbarkeit</th>
+                  <th>Status</th>
                   <th>Aktionen</th>
                 </tr>
               </thead>
@@ -1052,10 +969,10 @@
           <input type="text" inputmode="decimal" id="editDonationAmount" required />
         </div>
         <div class="form-group">
-          <label for="editDonationVis">Sichtbarkeit</label>
+          <label for="editDonationVis">Interne Markierung</label>
           <select id="editDonationVis">
-            <option value="public">Öffentlich</option>
             <option value="private">Nicht öffentlich</option>
+            <option value="public">Öffentlich markiert</option>
           </select>
         </div>
         <div class="modal-actions">
@@ -1105,7 +1022,7 @@
 
     const isConfigured = !String(firebaseConfig.apiKey || "").startsWith("DEIN_");
     let app, auth, db;
-    let runnersRef, publicDonationsRef, privateAmountsRef, podiumRef;
+    let runnersRef, publicDonationsRef, privateAmountsRef, podiumRef, summaryRef;
 
     const emptyPodium = () => ({
       women: ["", "", ""],
@@ -1120,10 +1037,10 @@
       privateAmounts: {},
       privateDonations: {},
       podium: emptyPodium(),
+      summary: null,
       podiumFormDirty: false,
       initialized: false,
       user: null,
-      donationFilter: "all",
       autoRefreshTimer: null
     };
 
@@ -1180,6 +1097,11 @@
       return err?.message || "Unbekannter Fehler.";
     }
 
+    function activateTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
+      document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === "tab-" + tabName));
+    }
+
     function getRunnerList() {
       return Object.entries(state.runners)
         .map(([id, r]) => ({ id, ...r }))
@@ -1206,11 +1128,11 @@
     function calcRunnerDonationStats(runnerId) {
       let count = 0;
       let sum = 0;
-      const allAnonAndPublic = [
+      const all = [
         ...Object.values(state.publicDonations),
-        ...Object.values(state.privateAmounts)
+        ...Object.values(state.privateDonations)
       ];
-      for (const d of allAnonAndPublic) {
+      for (const d of all) {
         if (d.type === "per_lap" && d.runnerId === runnerId) {
           count += 1;
           sum += calcDonationTotal(d);
@@ -1226,11 +1148,11 @@
 
       let flatSum = 0;
       let lapDonationSum = 0;
-      const allAmounts = [
+      const all = [
         ...Object.values(state.publicDonations),
-        ...Object.values(state.privateAmounts)
+        ...Object.values(state.privateDonations)
       ];
-      for (const d of allAmounts) {
+      for (const d of all) {
         const val = calcDonationTotal(d);
         if (d.type === "flat") flatSum += val;
         else lapDonationSum += val;
@@ -1241,35 +1163,67 @@
         totalKm,
         flatSum,
         lapDonationSum,
-        totalMoney: flatSum + lapDonationSum
+        totalMoney: Math.round((flatSum + lapDonationSum) * 100) / 100
       };
     }
 
-    // ---- Daten laden (4 Reads öffentlich) ----
+    async function syncPublicSummary(force = false) {
+      if (!state.user || !state.initialized) return;
+      const t = calcGlobalTotals();
+      const prev = state.summary && typeof state.summary.totalMoney === "number"
+        ? state.summary.totalMoney
+        : null;
+      if (!force && prev !== null && Math.abs(prev - t.totalMoney) < 0.005) return;
+      await setDoc(summaryRef, {
+        totalMoney: t.totalMoney,
+        updatedAt: serverTimestamp()
+      });
+      state.summary = { totalMoney: t.totalMoney };
+    }
+
+    // ---- Daten laden (öffentlich: nur 3 Reads – keine Einzelspenden!) ----
     async function loadData() {
       if (!isConfigured) return;
       try {
-        const [rSnap, pubSnap, privAmtSnap, podSnap] = await Promise.all([
-          getDoc(runnersRef),
-          getDoc(publicDonationsRef),
-          getDoc(privateAmountsRef),
-          getDoc(podiumRef).catch(() => null)
-        ]);
-
-        state.initialized = rSnap.exists() && pubSnap.exists() && privAmtSnap.exists();
-        $("initBanner").style.display = state.initialized ? "none" : "block";
-
-        state.runners = rSnap.exists() ? (rSnap.data().items || {}) : {};
-        state.publicDonations = pubSnap.exists() ? (pubSnap.data().items || {}) : {};
-        state.privateAmounts = privAmtSnap.exists() ? (privAmtSnap.data().items || {}) : {};
-        state.podium = podSnap && podSnap.exists() ? normalizePodium(podSnap.data()) : emptyPodium();
-
         if (state.user) {
-          const privSnap = await getDocs(collection(db, "private_donations"));
+          const [rSnap, pubSnap, privAmtSnap, podSnap, sumSnap, privSnap] = await Promise.all([
+            getDoc(runnersRef),
+            getDoc(publicDonationsRef),
+            getDoc(privateAmountsRef),
+            getDoc(podiumRef).catch(() => null),
+            getDoc(summaryRef).catch(() => null),
+            getDocs(collection(db, "private_donations"))
+          ]);
+
+          state.initialized = rSnap.exists() && pubSnap.exists() && privAmtSnap.exists();
+          $("initBanner").style.display = state.initialized ? "none" : "block";
+
+          state.runners = rSnap.exists() ? (rSnap.data().items || {}) : {};
+          state.publicDonations = pubSnap.exists() ? (pubSnap.data().items || {}) : {};
+          state.privateAmounts = privAmtSnap.exists() ? (privAmtSnap.data().items || {}) : {};
+          state.podium = podSnap && podSnap.exists() ? normalizePodium(podSnap.data()) : emptyPodium();
+          state.summary = sumSnap && sumSnap.exists() ? sumSnap.data() : null;
+
           const pMap = {};
           privSnap.forEach((docSnap) => { pMap[docSnap.id] = docSnap.data(); });
           state.privateDonations = pMap;
+
+          await syncPublicSummary(false);
         } else {
+          const [rSnap, podSnap, sumSnap] = await Promise.all([
+            getDoc(runnersRef),
+            getDoc(podiumRef).catch(() => null),
+            getDoc(summaryRef).catch(() => null)
+          ]);
+
+          state.initialized = rSnap.exists();
+          $("initBanner").style.display = state.initialized ? "none" : "block";
+
+          state.runners = rSnap.exists() ? (rSnap.data().items || {}) : {};
+          state.podium = podSnap && podSnap.exists() ? normalizePodium(podSnap.data()) : emptyPodium();
+          state.summary = sumSnap && sumSnap.exists() ? sumSnap.data() : null;
+          state.publicDonations = {};
+          state.privateAmounts = {};
           state.privateDonations = {};
         }
 
@@ -1285,10 +1239,12 @@
     // ---- Rendering ----
     function renderAll() {
       renderOverview();
-      renderLapList();
-      renderRunnerDropdowns();
-      updateDonationPreview();
-      if (state.user) renderOrga();
+      if (state.user) {
+        renderLapList();
+        renderRunnerDropdowns();
+        updateDonationPreview();
+        renderOrga();
+      }
     }
 
     function renderCategoryCard(title, cssClass, ids, note) {
@@ -1346,7 +1302,14 @@
 
     function renderOverview() {
       const t = calcGlobalTotals();
-      $("statMoney").textContent = eurFmt.format(t.totalMoney);
+      if (state.user) {
+        $("statMoney").textContent = eurFmt.format(t.totalMoney);
+      } else if (state.summary && typeof state.summary.totalMoney === "number") {
+        $("statMoney").textContent = eurFmt.format(state.summary.totalMoney);
+      } else {
+        $("statMoney").textContent = "–";
+      }
+
       $("statKm").textContent = `${kmFmt.format(t.totalKm)} km`;
       $("statLaps").textContent = String(t.totalLaps);
       $("statRunners").textContent = String(t.runnerCount);
@@ -1364,7 +1327,6 @@
         `;
         tieEl.style.display = "none";
       } else {
-        // Fallback: Automatischer Zwischenstand, solange keine Gewinner im Orga-Bereich gewählt wurden
         $("podiumTitle").textContent = "Aktueller Zwischenstand (Top 3 gesamt)";
         const sorted = getRunnerList();
         const top3 = sorted.slice(0, 3);
@@ -1387,55 +1349,6 @@
           tieEl.style.display = "block";
         }
       }
-
-      // Öffentliche Spenden-Übersicht
-      const q = $("publicDonationSearch").value.trim().toLowerCase();
-      const entries = Object.entries(state.publicDonations)
-        .map(([id, d]) => ({ id, ...d }))
-        .filter((d) => {
-          if (state.donationFilter !== "all" && d.type !== state.donationFilter) return false;
-          if (!q) return true;
-          const rName = d.runnerId && state.runners[d.runnerId] ? state.runners[d.runnerId].name : "";
-          return d.sponsor.toLowerCase().includes(q) || rName.toLowerCase().includes(q);
-        })
-        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-
-      const listEl = $("publicDonationList");
-      if (entries.length === 0) {
-        listEl.innerHTML = `<div class="muted">Keine passenden öffentlichen Spenden gefunden.</div>`;
-      } else {
-        listEl.innerHTML = entries.map((d) => {
-          const sum = calcDonationTotal(d);
-          if (d.type === "flat") {
-            return `
-              <div class="donation-item is-flat">
-                <div>
-                  <div class="donation-text"><strong>${esc(d.sponsor)}</strong> spendet <strong>${eurFmt.format(d.amount)}</strong> pauschal</div>
-                  <div class="donation-sub">Pauschalspende</div>
-                </div>
-                <div class="donation-sum">${eurFmt.format(sum)}</div>
-              </div>
-            `;
-          }
-          const r = state.runners[d.runnerId];
-          const rName = r ? r.name : "Gelöschter Läufer";
-          const laps = r ? r.laps : 0;
-          return `
-            <div class="donation-item">
-              <div>
-                <div class="donation-text"><strong>${esc(d.sponsor)}</strong> spendet <strong>${eurFmt.format(d.amount)}</strong> pro Runde von <strong>${esc(rName)}</strong></div>
-                <div class="donation-sub">${laps} ${laps === 1 ? "Runde" : "Runden"} &bull; ${kmFmt.format(laps * KM_PER_LAP)} km</div>
-              </div>
-              <div class="donation-sum">${eurFmt.format(sum)}</div>
-            </div>
-          `;
-        }).join("");
-      }
-
-      const privCount = Object.keys(state.privateAmounts).length;
-      $("privateDonationHint").textContent = privCount > 0
-        ? `+ ${privCount} nicht öffentliche ${privCount === 1 ? "Spende" : "Spenden"} (in der Gesamtspendensumme enthalten).`
-        : "";
     }
 
     function renderLapList() {
@@ -1478,21 +1391,17 @@
       editSel.innerHTML = runnersAlpha.map((r) => `<option value="${esc(r.id)}">${esc(r.name)}</option>`).join("");
       if (prevEdit && state.runners[prevEdit]) editSel.value = prevEdit;
 
-      // Podium-Dropdowns im Orga-Bereich (sortiert nach meisten Runden oben)
       const runnersByLaps = getRunnerList();
       const podiumOptions = `<option value="">– nicht besetzt –</option>` +
         runnersByLaps.map((r) =>
           `<option value="${esc(r.id)}">${esc(r.name)} – ${r.laps} ${r.laps === 1 ? "Runde" : "Runden"} (${kmFmt.format(r.laps * KM_PER_LAP)} km)</option>`
         ).join("");
 
-      const podiumSelectIds = ["podiumW1", "podiumW2", "podiumW3", "podiumM1", "podiumM2", "podiumM3"];
-      podiumSelectIds.forEach((sid) => {
+      ["podiumW1", "podiumW2", "podiumW3", "podiumM1", "podiumM2", "podiumM3"].forEach((sid) => {
         const el = $(sid);
         const cur = el.value;
         el.innerHTML = podiumOptions;
-        if (state.podiumFormDirty && cur && state.runners[cur]) {
-          el.value = cur;
-        }
+        if (state.podiumFormDirty && cur && state.runners[cur]) el.value = cur;
       });
     }
 
@@ -1513,18 +1422,14 @@
       const sponsor = $("sponsorName").value.trim() || "Sponsor";
       const type = document.querySelector('input[name="donationType"]:checked').value;
       const amount = parseEuro($("donationAmount").value);
-      const vis = document.querySelector('input[name="donationVisibility"]:checked').value;
       const inlineNew = $("createRunnerInlineToggle").checked;
-      const badge = vis === "public"
-        ? `<span class="badge badge-public">Öffentlich</span>`
-        : `<span class="badge badge-private">Nicht öffentlich</span>`;
 
       if (!amount) {
-        $("donationPreview").innerHTML = `Vorschau: Bitte gültigen Betrag eingeben. ${badge}`;
+        $("donationPreview").innerHTML = `Vorschau: Bitte gültigen Betrag eingeben.`;
         return;
       }
       if (type === "flat") {
-        $("donationPreview").innerHTML = `Vorschau: <strong>${esc(sponsor)}</strong> spendet <strong>${eurFmt.format(amount)}</strong> pauschal. ${badge}`;
+        $("donationPreview").innerHTML = `Vorschau: <strong>${esc(sponsor)}</strong> spendet <strong>${eurFmt.format(amount)}</strong> pauschal (nur Orga sichtbar).`;
         return;
       }
       let runnerLabel = "Läufer X";
@@ -1534,7 +1439,7 @@
         const rid = $("donationRunnerSelect").value;
         if (rid && state.runners[rid]) runnerLabel = state.runners[rid].name;
       }
-      $("donationPreview").innerHTML = `Vorschau: <strong>${esc(sponsor)}</strong> spendet <strong>${eurFmt.format(amount)}</strong> pro Runde von <strong>${esc(runnerLabel)}</strong>. ${badge}`;
+      $("donationPreview").innerHTML = `Vorschau: <strong>${esc(sponsor)}</strong> spendet <strong>${eurFmt.format(amount)}</strong> pro Runde von <strong>${esc(runnerLabel)}</strong> (nur Orga sichtbar).`;
     }
 
     function renderOrga() {
@@ -1575,7 +1480,7 @@
             const rName = d.type === "flat" ? "–" : (state.runners[d.runnerId]?.name || "Gelöscht");
             const cond = d.type === "flat" ? `${eurFmt.format(d.amount)} pauschal` : `${eurFmt.format(d.amount)} / Runde`;
             const visBadge = d.isPublic
-              ? `<button class="badge badge-public badge-btn" data-toggle-vis="${esc(d.id)}" data-cur-vis="public" title="Klicken zum Umschalten">Öffentlich</button>`
+              ? `<button class="badge badge-public badge-btn" data-toggle-vis="${esc(d.id)}" data-cur-vis="public" title="Klicken zum Umschalten">Öffentlich (ausgebl.)</button>`
               : `<button class="badge badge-private badge-btn" data-toggle-vis="${esc(d.id)}" data-cur-vis="private" title="Klicken zum Umschalten">Nicht öffentlich</button>`;
             return `
               <tr>
@@ -1593,8 +1498,9 @@
           }).join("");
     }
 
-    // ---- Schreib-Operationen ----
+    // ---- Schreib-Operationen (nur Orga) ----
     async function adjustLap(runnerId, delta) {
+      if (!state.user) return showToast("Runden können nur vom Orga-Team geändert werden.", true);
       if (!state.initialized) return showToast("Datenbank ist noch nicht initialisiert.", true);
       try {
         let updatedLaps = 0;
@@ -1615,6 +1521,7 @@
           });
         });
         if (state.runners[runnerId]) state.runners[runnerId].laps = updatedLaps;
+        await syncPublicSummary(true);
         renderAll();
         showToast(`Gespeichert: ${state.runners[runnerId]?.name} hat jetzt ${updatedLaps} ${updatedLaps === 1 ? "Runde" : "Runden"}.`);
       } catch (err) {
@@ -1640,10 +1547,8 @@
     // ---- Event Listeners ----
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        $("tab-" + btn.dataset.tab).classList.add("active");
+        if ((btn.dataset.tab === "donate" || btn.dataset.tab === "laps") && !state.user) return;
+        activateTab(btn.dataset.tab);
       });
     });
 
@@ -1657,17 +1562,7 @@
       }
     });
 
-    $("publicDonationSearch").addEventListener("input", renderOverview);
     $("runnerSearch").addEventListener("input", renderLapList);
-
-    document.querySelectorAll(".pill").forEach((p) => {
-      p.addEventListener("click", () => {
-        document.querySelectorAll(".pill").forEach((x) => x.classList.remove("active"));
-        p.classList.add("active");
-        state.donationFilter = p.dataset.filter;
-        renderOverview();
-      });
-    });
 
     $("newRunnerName").addEventListener("input", (e) => {
       const val = e.target.value.trim().toLowerCase();
@@ -1683,6 +1578,7 @@
 
     $("addRunnerForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (!state.user) return showToast("Läufer können nur vom Orga-Team eingetragen werden.", true);
       if (!state.initialized) return showToast("Datenbank ist noch nicht initialisiert.", true);
       const name = $("newRunnerName").value.trim();
       const laps = Number.parseInt($("newRunnerLaps").value, 10) || 0;
@@ -1744,6 +1640,7 @@
 
     $("addDonationForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (!state.user) return showToast("Spenden können nur vom Orga-Team eingetragen werden.", true);
       if (!state.initialized) return showToast("Datenbank ist noch nicht initialisiert.", true);
       const sponsor = $("sponsorName").value.trim();
       const type = document.querySelector('input[name="donationType"]:checked').value;
@@ -1809,14 +1706,16 @@
           state.publicDonations[donId] = { sponsor, type, amount, runnerId, createdAt };
         } else {
           state.privateAmounts[donId] = { type, amount, runnerId, createdAt };
-          if (state.user) state.privateDonations[donId] = { sponsor, type, amount, runnerId, createdAt };
+          state.privateDonations[donId] = { sponsor, type, amount, runnerId, createdAt };
         }
+
+        await syncPublicSummary(true);
 
         $("addDonationForm").reset();
         $("createRunnerInlineToggle").checked = false;
         syncDonationFormUI();
         renderAll();
-        showToast("Spende erfolgreich gespeichert!");
+        showToast("Spende gespeichert & Gesamtspenden aktualisiert!");
       } catch (err) {
         showToast(errMessage(err), true);
       } finally {
@@ -1899,11 +1798,12 @@
     // Datenbank initialisieren
     $("initDbBtn").addEventListener("click", async () => {
       try {
-        const [rSnap, pubSnap, privAmtSnap, podSnap] = await Promise.all([
+        const [rSnap, pubSnap, privAmtSnap, podSnap, sumSnap] = await Promise.all([
           getDoc(runnersRef),
           getDoc(publicDonationsRef),
           getDoc(privateAmountsRef),
-          getDoc(podiumRef).catch(() => null)
+          getDoc(podiumRef).catch(() => null),
+          getDoc(summaryRef).catch(() => null)
         ]);
         const empty = { items: {}, lastKey: "", lastOp: "init", updatedAt: serverTimestamp() };
         const ops = [];
@@ -1911,6 +1811,7 @@
         if (!pubSnap.exists()) ops.push(setDoc(publicDonationsRef, empty));
         if (!privAmtSnap.exists()) ops.push(setDoc(privateAmountsRef, empty));
         if (!podSnap || !podSnap.exists()) ops.push(setDoc(podiumRef, { ...emptyPodium(), updatedAt: serverTimestamp() }));
+        if (!sumSnap || !sumSnap.exists()) ops.push(setDoc(summaryRef, { totalMoney: 0, updatedAt: serverTimestamp() }));
         if (ops.length === 0) return showToast("Datenbank ist bereits initialisiert.");
         await Promise.all(ops);
         await loadData();
@@ -1940,7 +1841,7 @@
         const r = state.runners[id];
         if (!r) return;
         const linkedPub = Object.entries(state.publicDonations).filter(([, d]) => d.type === "per_lap" && d.runnerId === id).map(([k]) => k);
-        const linkedPriv = Object.entries(state.privateAmounts).filter(([, d]) => d.type === "per_lap" && d.runnerId === id).map(([k]) => k);
+        const linkedPriv = Object.entries(state.privateDonations).filter(([, d]) => d.type === "per_lap" && d.runnerId === id).map(([k]) => k);
         const totalLinked = linkedPub.length + linkedPriv.length;
         const msg = totalLinked > 0
           ? `Läufer „${r.name}“ wirklich löschen? Dabei werden auch ${totalLinked} verknüpfte Rundenspende(n) entfernt.`
@@ -2027,7 +1928,7 @@
           }
           await batch.commit();
           await loadData();
-          showToast(wasPublic ? "Spende ist jetzt nicht öffentlich." : "Spende ist jetzt öffentlich.");
+          showToast("Status geändert.");
         } catch (err) {
           showToast(errMessage(err), true);
         }
@@ -2181,6 +2082,7 @@
         b2.set(publicDonationsRef, empty);
         b2.set(privateAmountsRef, empty);
         b2.set(podiumRef, { ...emptyPodium(), updatedAt: serverTimestamp() });
+        b2.set(summaryRef, { totalMoney: 0, updatedAt: serverTimestamp() });
         await b2.commit();
         state.podiumFormDirty = false;
         await loadData();
@@ -2203,13 +2105,20 @@
       publicDonationsRef = doc(db, "public_state", "donations_public");
       privateAmountsRef = doc(db, "public_state", "private_amounts");
       podiumRef = doc(db, "public_state", "podium");
+      summaryRef = doc(db, "public_state", "summary");
 
       onAuthStateChanged(auth, (user) => {
         state.user = user;
         state.podiumFormDirty = false;
         $("orgaLoginCard").style.display = user ? "none" : "block";
         $("orgaContent").style.display = user ? "block" : "none";
+        $("lapsTabBtn").style.display = user ? "block" : "none";
+        $("donateTabBtn").style.display = user ? "block" : "none";
+        $("mainTabs").classList.toggle("is-public", !user);
         $("authHeaderStatus").textContent = user ? `Orga: ${user.email}` : "";
+        if (!user && ($("tab-donate").classList.contains("active") || $("tab-laps").classList.contains("active"))) {
+          activateTab("overview");
+        }
         loadData();
       });
     }

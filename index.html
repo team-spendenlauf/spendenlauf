@@ -78,6 +78,17 @@
     .fallback-2 { border-color: #cbd5e1; background: #f8fafc; }
     .fallback-3 { border-color: #fdba74; background: #fff7ed; }
 
+    .controls-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; align-items: center; }
+    .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--text); font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .public-runner-list { display: flex; flex-direction: column; gap: 7px; }
+    .public-runner-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; background: #fafcfb; }
+    .public-runner-name { font-weight: 700; font-size: 0.96rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .public-runner-stats { display: flex; align-items: center; gap: 12px; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+    .public-runner-laps { font-weight: 700; font-size: 0.88rem; color: var(--primary); background: var(--primary-soft); padding: 3px 10px; border-radius: 999px; }
+    .public-runner-km { font-size: 0.9rem; font-weight: 600; color: var(--muted); min-width: 72px; text-align: right; }
+
     input[type="text"], input[type="email"], input[type="password"], input[type="number"], select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 9px; font-size: 0.94rem; background: #fff; color: var(--text); }
     .form-group { margin-bottom: 14px; }
     .form-group label { display: block; font-size: 0.87rem; font-weight: 600; margin-bottom: 5px; }
@@ -138,6 +149,8 @@
     @media (max-width: 760px) {
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
       .podium-categories, .podium-fallback, .form-row-2, .choice-grid { grid-template-columns: 1fr; }
+      .public-runner-stats { gap: 8px; }
+      .public-runner-km { min-width: 64px; font-size: 0.84rem; }
     }
   </style>
 </head>
@@ -187,6 +200,17 @@
         </div>
         <div id="podiumContainer"><div class="muted">Lade Podium …</div></div>
         <p id="tieNote" class="muted mt-8 mb-0" style="display:none;"></p>
+      </div>
+      <div class="card">
+        <h2>Alle Läufer – Runden &amp; Kilometer</h2>
+        <div class="controls-row">
+          <input type="text" id="publicRunnerSearch" placeholder="Läufer suchen …" style="flex:1; min-width:200px;" />
+          <div class="filter-pills">
+            <button type="button" class="pill active" data-runner-sort="laps">Meiste Runden</button>
+            <button type="button" class="pill" data-runner-sort="alpha">A–Z</button>
+          </div>
+        </div>
+        <div id="publicRunnerList" class="public-runner-list"><div class="muted">Lade Läufer …</div></div>
       </div>
     </section>
 
@@ -412,7 +436,7 @@
       const podiumRef = doc(db, "public_state", "podium");
       const summaryRef = doc(db, "public_state", "summary");
 
-      const state = { runners: {}, publicDonations: {}, privateAmounts: {}, privateDonations: {}, podium: emptyPodium(), summary: null, podiumFormDirty: false, initialized: false, user: null };
+      const state = { runners: {}, publicDonations: {}, privateAmounts: {}, privateDonations: {}, podium: emptyPodium(), summary: null, podiumFormDirty: false, initialized: false, user: null, runnerSort: "laps" };
 
       const getRunnerList = () => Object.entries(state.runners).map(([id, r]) => ({ id, ...r })).sort((a, b) => (b.laps - a.laps) || a.name.localeCompare(b.name, "de"));
       const getRunnerAlpha = () => Object.entries(state.runners).map(([id, r]) => ({ id, ...r })).sort((a, b) => a.name.localeCompare(b.name, "de"));
@@ -518,6 +542,13 @@
           $("tieNote").style.display = top3.length ? "block" : "none";
           $("tieNote").textContent = "Die finalen Top 3 Frauen & Top 3 Männer werden nach dem Lauf vom Orga-Team eingetragen.";
         }
+
+        const q = $("publicRunnerSearch").value.trim().toLowerCase();
+        const baseList = state.runnerSort === "alpha" ? getRunnerAlpha() : getRunnerList();
+        const filtered = baseList.filter((r) => !q || r.name.toLowerCase().includes(q));
+        $("publicRunnerList").innerHTML = filtered.length === 0
+          ? `<div class="muted">Keine passenden Läufer gefunden.</div>`
+          : filtered.map((r) => `<div class="public-runner-row"><div class="public-runner-name">${esc(r.name)}</div><div class="public-runner-stats"><span class="public-runner-laps">${r.laps} ${r.laps === 1 ? "Runde" : "Runden"}</span><span class="public-runner-km">${kmFmt.format(r.laps * KM_PER_LAP)} km</span></div></div>`).join("");
       }
 
       function renderLapList() {
@@ -587,6 +618,16 @@
       }
 
       $("refreshBtn").addEventListener("click", loadData);
+      $("publicRunnerSearch").addEventListener("input", renderOverview);
+      document.querySelectorAll("[data-runner-sort]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-runner-sort]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.runnerSort = btn.dataset.runnerSort;
+          renderOverview();
+        });
+      });
+
       $("runnerSearch").addEventListener("input", renderLapList);
       $("newRunnerName").addEventListener("input", (e) => {
         const v = e.target.value.trim().toLowerCase(), dup = v.length >= 2 && Object.values(state.runners).some((r) => r.name.toLowerCase() === v);

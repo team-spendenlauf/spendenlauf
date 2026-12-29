@@ -3,678 +3,143 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Spendenlauf – Live-Übersicht &amp; Eintragung</title>
+  <title>Spendenlauf – Live-Übersicht</title>
   <style>
     :root {
-      --bg: #f3f6f5;
-      --surface: #ffffff;
-      --surface-alt: #f1f5f4;
-      --border: #dce4e1;
-      --text: #16221f;
-      --muted: #586a65;
-      --primary: #0f766e;
-      --primary-hover: #0d5f59;
-      --primary-soft: #e6f4f2;
-      --women-accent: #9d174d;
-      --women-soft: #fdf2f8;
-      --women-border: #fbcfe8;
-      --men-accent: #0f766e;
-      --men-soft: #f0fdfa;
-      --men-border: #99f6e4;
-      --danger: #b91c1c;
-      --danger-soft: #fef2f2;
-      --amber: #b45309;
-      --amber-soft: #fef3c7;
-      --radius: 14px;
+      --bg: #f3f6f5; --surface: #ffffff; --surface-alt: #f1f5f4; --border: #dce4e1;
+      --text: #16221f; --muted: #586a65; --primary: #0f766e; --primary-hover: #0d5f59;
+      --primary-soft: #e6f4f2; --women-accent: #9d174d; --women-soft: #fdf2f8;
+      --women-border: #fbcfe8; --men-accent: #0f766e; --men-soft: #f0fdfa;
+      --men-border: #99f6e4; --danger: #b91c1c; --danger-soft: #fef2f2;
+      --amber: #b45309; --amber-soft: #fef3c7; --radius: 14px;
       --shadow: 0 2px 12px rgba(22, 34, 31, 0.06);
       --shadow-md: 0 6px 20px rgba(22, 34, 31, 0.08);
     }
-
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
-      -webkit-font-smoothing: antialiased;
-    }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 18px 16px 56px; }
+    header { background: linear-gradient(135deg, #0f766e 0%, #115e59 55%, #134e4a 100%); color: #fff; padding: 24px 16px; box-shadow: var(--shadow-md); }
+    .header-inner { max-width: 1080px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    header h1 { margin: 0; font-size: 1.55rem; letter-spacing: -0.02em; }
+    .header-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .header-pill { font-size: 0.78rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); color: #f0fdfa; }
 
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 18px 16px 56px;
-    }
-
-    header {
-      background: linear-gradient(135deg, #0f766e 0%, #115e59 55%, #134e4a 100%);
-      color: #fff;
-      padding: 24px 16px;
-      box-shadow: var(--shadow-md);
-    }
-    .header-inner {
-      max-width: 1080px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    header h1 {
-      margin: 0;
-      font-size: 1.55rem;
-      letter-spacing: -0.02em;
-    }
-    .header-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-    }
-    .header-pill {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.16);
-      color: #f0fdfa;
-      backdrop-filter: blur(4px);
-    }
-
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin: 18px 0;
-    }
-    .tabs.is-public {
-      grid-template-columns: repeat(2, 1fr);
-    }
-    .tab-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 11px 10px;
-      border-radius: 11px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      text-align: center;
-    }
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 18px 0; }
+    .tabs.is-public { grid-template-columns: repeat(2, 1fr); }
+    .tab-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 11px 10px; border-radius: 11px; font-size: 0.92rem; font-weight: 600; cursor: pointer; text-align: center; }
     .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-      box-shadow: 0 3px 10px rgba(15, 118, 110, 0.24);
-    }
-
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 3px 10px rgba(15, 118, 110, 0.24); }
     .panel { display: none; }
     .panel.active { display: block; }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-    }
-    .card h2 {
-      margin: 0 0 14px;
-      font-size: 1.18rem;
-      letter-spacing: -0.01em;
-    }
-    .card h3 {
-      margin: 0 0 12px;
-      font-size: 1rem;
-    }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 18px; }
+    .card h2 { margin: 0 0 14px; font-size: 1.18rem; }
+    .card h3 { margin: 0 0 12px; font-size: 1rem; }
 
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .stat-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      box-shadow: var(--shadow);
-    }
-    .stat-box.stat-hero {
-      background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
-      border-color: #0f766e;
-      color: #fff;
-    }
-    .stat-label {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+    .stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); }
+    .stat-box.stat-hero { background: linear-gradient(135deg, #0f766e 0%, #115e59 100%); border-color: #0f766e; color: #fff; }
+    .stat-label { font-size: 0.76rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
     .stat-box.stat-hero .stat-label { color: rgba(255, 255, 255, 0.82); }
-    .stat-value {
-      font-size: 1.6rem;
-      font-weight: 800;
-      margin-top: 6px;
-      color: var(--primary);
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
-    }
+    .stat-value { font-size: 1.6rem; font-weight: 800; margin-top: 6px; color: var(--primary); font-variant-numeric: tabular-nums; }
     .stat-box.stat-hero .stat-value { color: #fff; }
 
-    .refresh-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-    .refresh-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .podium-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
+    .refresh-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.86rem; color: var(--muted); margin-bottom: 14px; }
+    .podium-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 16px; }
     .podium-header h2 { margin: 0; }
-    .podium-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--primary);
-      background: var(--primary-soft);
-      padding: 4px 11px;
-      border-radius: 999px;
-    }
-
-    .podium-categories {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-    .category-card {
-      border-radius: 13px;
-      border: 1px solid var(--border);
-      background: #fff;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
+    .podium-tag { font-size: 0.8rem; font-weight: 600; color: var(--primary); background: var(--primary-soft); padding: 4px 11px; border-radius: 999px; }
+    .podium-categories { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .category-card { border-radius: 13px; border: 1px solid var(--border); background: #fff; overflow: hidden; display: flex; flex-direction: column; }
     .category-card.cat-women { border-color: var(--women-border); }
     .category-card.cat-men { border-color: var(--men-border); }
-
-    .category-head {
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-weight: 800;
-      font-size: 1rem;
-      letter-spacing: -0.01em;
-    }
-    .cat-women .category-head {
-      background: linear-gradient(90deg, var(--women-soft), #fff);
-      color: var(--women-accent);
-      border-bottom: 1px solid var(--women-border);
-    }
-    .cat-men .category-head {
-      background: linear-gradient(90deg, var(--men-soft), #fff);
-      color: var(--men-accent);
-      border-bottom: 1px solid var(--men-border);
-    }
-    .category-sub {
-      font-size: 0.75rem;
-      font-weight: 600;
-      opacity: 0.75;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .rank-list {
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      flex: 1;
-    }
-    .rank-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 11px 13px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: #fafcfb;
-    }
-    .rank-row.rank-1 {
-      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-      border-color: #f59e0b;
-      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.12);
-    }
-    .rank-row.rank-2 {
-      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-      border-color: #cbd5e1;
-    }
-    .rank-row.rank-3 {
-      background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
-      border-color: #fdba74;
-    }
-    .rank-row.rank-empty {
-      background: #f9fafb;
-      border-style: dashed;
-      border-color: #d1d5db;
-      opacity: 0.72;
-    }
-
-    .rank-left {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-width: 0;
-    }
-    .medal {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 0.92rem;
-      color: #fff;
-      flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-    }
+    .category-head { padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 1rem; }
+    .cat-women .category-head { background: linear-gradient(90deg, var(--women-soft), #fff); color: var(--women-accent); border-bottom: 1px solid var(--women-border); }
+    .cat-men .category-head { background: linear-gradient(90deg, var(--men-soft), #fff); color: var(--men-accent); border-bottom: 1px solid var(--men-border); }
+    .category-sub { font-size: 0.75rem; font-weight: 600; opacity: 0.75; text-transform: uppercase; }
+    .rank-list { padding: 12px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+    .rank-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 13px; border-radius: 11px; border: 1px solid var(--border); background: #fafcfb; }
+    .rank-row.rank-1 { background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border-color: #f59e0b; }
+    .rank-row.rank-2 { background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); border-color: #cbd5e1; }
+    .rank-row.rank-3 { background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); border-color: #fdba74; }
+    .rank-row.rank-empty { background: #f9fafb; border-style: dashed; border-color: #d1d5db; opacity: 0.72; }
+    .rank-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .medal { width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.92rem; color: #fff; flex-shrink: 0; }
     .medal-1 { background: linear-gradient(135deg, #f59e0b, #b45309); }
     .medal-2 { background: linear-gradient(135deg, #94a3b8, #475569); }
     .medal-3 { background: linear-gradient(135deg, #d97706, #92400e); }
-
-    .rank-identity { min-width: 0; }
-    .rank-name {
-      font-weight: 700;
-      font-size: 1.02rem;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .rank-row.rank-1 .rank-name { font-size: 1.07rem; }
-    .rank-place-label {
-      font-size: 0.74rem;
-      color: var(--muted);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    .rank-metrics {
-      text-align: right;
-      flex-shrink: 0;
-      font-variant-numeric: tabular-nums;
-    }
-    .rank-laps { font-weight: 800; font-size: 0.96rem; color: var(--text); }
+    .rank-name { font-weight: 700; font-size: 1.02rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rank-place-label { font-size: 0.74rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+    .rank-metrics { text-align: right; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+    .rank-laps { font-weight: 800; font-size: 0.96rem; }
     .rank-km { font-size: 0.8rem; color: var(--muted); }
-
-    .category-note {
-      margin: 0 12px 12px;
-      padding: 8px 11px;
-      border-radius: 9px;
-      background: #f8faf9;
-      border: 1px solid var(--border);
-      font-size: 0.82rem;
-      color: var(--muted);
-      display: flex;
-      align-items: flex-start;
-      gap: 7px;
-      line-height: 1.35;
-    }
-    .note-dot {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 17px;
-      height: 17px;
-      border-radius: 50%;
-      background: var(--border);
-      color: var(--text);
-      font-size: 0.72rem;
-      font-weight: 800;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    .podium-fallback {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-    .fallback-item {
-      border-radius: 11px;
-      padding: 15px 12px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      text-align: center;
-    }
+    .category-note { margin: 0 12px 12px; padding: 8px 11px; border-radius: 9px; background: #f8faf9; border: 1px solid var(--border); font-size: 0.82rem; color: var(--muted); display: flex; align-items: flex-start; gap: 7px; }
+    .note-dot { display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; border-radius: 50%; background: var(--border); color: var(--text); font-size: 0.72rem; font-weight: 800; flex-shrink: 0; }
+    .podium-fallback { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .fallback-item { border-radius: 11px; padding: 15px 12px; border: 1px solid var(--border); background: var(--surface-alt); text-align: center; }
     .fallback-1 { border-color: #f59e0b; background: linear-gradient(180deg, #fffbeb, #fef3c7); }
     .fallback-2 { border-color: #cbd5e1; background: #f8fafc; }
     .fallback-3 { border-color: #fdba74; background: #fff7ed; }
 
-    .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-    .pill {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .pill.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .public-runner-list {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-    .public-runner-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #fafcfb;
-    }
-    .public-runner-name {
-      font-weight: 700;
-      font-size: 0.96rem;
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .public-runner-stats {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-shrink: 0;
-      font-variant-numeric: tabular-nums;
-    }
-    .public-runner-laps {
-      font-weight: 700;
-      font-size: 0.88rem;
-      color: var(--primary);
-      background: var(--primary-soft);
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-    .public-runner-km {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--muted);
-      min-width: 72px;
-      text-align: right;
-    }
-
-    .controls-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
-      align-items: center;
-    }
-
-    input[type="text"],
-    input[type="email"],
-    input[type="password"],
-    input[type="number"],
-    select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      font-size: 0.94rem;
-      background: #fff;
-      color: var(--text);
-    }
-    input:focus, select:focus {
-      outline: 2px solid var(--primary-soft);
-      border-color: var(--primary);
-    }
-
+    input[type="text"], input[type="email"], input[type="password"], input[type="number"], select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 9px; font-size: 0.94rem; background: #fff; color: var(--text); }
     .form-group { margin-bottom: 14px; }
-    .form-group label {
-      display: block;
-      font-size: 0.87rem;
-      font-weight: 600;
-      margin-bottom: 5px;
-    }
-    .form-row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    .orga-podium-box {
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 14px;
-      background: #fafcfb;
-    }
+    .form-group label { display: block; font-size: 0.87rem; font-weight: 600; margin-bottom: 5px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .orga-podium-box { border: 1px solid var(--border); border-radius: 11px; padding: 14px; background: #fafcfb; }
     .orga-podium-box.box-women { border-color: var(--women-border); background: #fffbfd; }
     .orga-podium-box.box-men { border-color: var(--men-border); background: #f8fefe; }
     .orga-podium-box h4 { margin: 0 0 12px; font-size: 0.96rem; }
     .box-women h4 { color: var(--women-accent); }
     .box-men h4 { color: var(--men-accent); }
-
-    .choice-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .choice-card {
-      border: 2px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 12px;
-      cursor: pointer;
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      background: #fff;
-    }
-    .choice-card.selected {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-    }
+    .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .choice-card { border: 2px solid var(--border); border-radius: 10px; padding: 11px 12px; cursor: pointer; display: flex; gap: 8px; background: #fff; }
+    .choice-card.selected { border-color: var(--primary); background: var(--primary-soft); }
     .choice-card input { margin-top: 3px; width: auto; }
     .choice-title { font-weight: 700; font-size: 0.92rem; }
     .choice-desc { font-size: 0.8rem; color: var(--muted); }
 
-    .btn {
-      border: none;
-      border-radius: 9px;
-      padding: 10px 15px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      background: var(--primary);
-      color: #fff;
-      transition: background 0.15s ease;
-    }
+    .btn { border: none; border-radius: 9px; padding: 10px 15px; font-size: 0.92rem; font-weight: 600; cursor: pointer; background: var(--primary); color: #fff; }
     .btn:hover:not(:disabled) { background: var(--primary-hover); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-secondary {
-      background: var(--surface-alt);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-secondary:hover:not(:disabled) { background: #e2e8e6; }
+    .btn-secondary { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
     .btn-danger { background: var(--danger); color: #fff; }
-    .btn-danger:hover:not(:disabled) { background: #991b1b; }
     .btn-sm { padding: 6px 10px; font-size: 0.82rem; }
 
-    .runner-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 13px;
-      margin-bottom: 8px;
-      background: #fff;
-    }
-    .runner-info .runner-name { font-weight: 700; }
-    .runner-info .runner-meta { font-size: 0.84rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .runner-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid var(--border); border-radius: 10px; padding: 10px 13px; margin-bottom: 8px; background: #fff; }
+    .runner-name { font-weight: 700; }
+    .runner-meta { font-size: 0.84rem; color: var(--muted); }
     .lap-controls { display: flex; align-items: center; gap: 8px; }
-    .lap-count { min-width: 34px; text-align: center; font-weight: 700; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
-    .lap-btn {
-      width: 40px;
-      height: 36px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 1.05rem;
-      cursor: pointer;
-    }
+    .lap-count { min-width: 34px; text-align: center; font-weight: 700; font-size: 1.05rem; }
+    .lap-btn { width: 40px; height: 36px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); font-weight: 700; font-size: 1.05rem; cursor: pointer; }
     .lap-btn.plus { background: var(--primary); border-color: var(--primary); color: #fff; }
-    .lap-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    .preview-box {
-      background: var(--primary-soft);
-      border: 1px solid #99f6e4;
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      font-size: 0.94rem;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      vertical-align: middle;
-    }
+    .preview-box { background: var(--primary-soft); border: 1px solid #99f6e4; border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; font-size: 0.94rem; }
+    .badge { display: inline-block; font-size: 0.76rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
     .badge-public { background: #dcfce7; color: #166534; }
     .badge-private { background: var(--amber-soft); color: var(--amber); }
     .badge-btn { cursor: pointer; border: 1px solid transparent; }
-    .badge-btn:hover { border-color: currentColor; }
 
     .table-wrap { overflow-x: auto; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-      font-variant-numeric: tabular-nums;
-    }
-    th, td {
-      padding: 9px 10px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-      white-space: nowrap;
-    }
-    th {
-      background: var(--surface-alt);
-      color: var(--muted);
-      font-weight: 600;
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+    th { background: var(--surface-alt); color: var(--muted); font-weight: 600; }
     td.num, th.num { text-align: right; }
 
-    .notice {
-      padding: 12px 14px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      margin-bottom: 14px;
-    }
+    .notice { padding: 12px 14px; border-radius: 10px; font-size: 0.9rem; margin-bottom: 14px; }
     .notice-warn { background: var(--amber-soft); border: 1px solid #fcd34d; color: #78350f; }
     .notice-err { background: var(--danger-soft); border: 1px solid #fecaca; color: var(--danger); }
-
-    .toast {
-      position: fixed;
-      bottom: 18px;
-      right: 18px;
-      background: #16221f;
-      color: #fff;
-      padding: 11px 16px;
-      border-radius: 10px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
-      font-size: 0.9rem;
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: all 0.2s ease;
-      z-index: 1000;
-      max-width: calc(100vw - 36px);
-    }
-    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast { position: fixed; bottom: 18px; right: 18px; background: #16221f; color: #fff; padding: 11px 16px; border-radius: 10px; font-size: 0.9rem; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 1000; max-width: calc(100vw - 36px); }
+    .toast.show { opacity: 1; }
     .toast.error { background: var(--danger); }
-
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 900;
-    }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); align-items: center; justify-content: center; padding: 16px; z-index: 900; }
     .modal-backdrop.open { display: flex; }
-    .modal {
-      background: #fff;
-      border-radius: var(--radius);
-      padding: 20px;
-      width: 100%;
-      max-width: 440px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
-    }
-    .modal h3 { margin: 0 0 14px; }
+    .modal { background: #fff; border-radius: var(--radius); padding: 20px; width: 100%; max-width: 440px; }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
-
     .muted { color: var(--muted); font-size: 0.86rem; }
     .mt-8 { margin-top: 8px; }
     .mt-12 { margin-top: 12px; }
     .mb-0 { margin-bottom: 0; }
-
     @media (max-width: 760px) {
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      .podium-categories, .podium-fallback { grid-template-columns: 1fr; }
-      .tabs { grid-template-columns: repeat(2, 1fr); }
-      .tabs.is-public { grid-template-columns: repeat(2, 1fr); }
-      .form-row-2, .choice-grid { grid-template-columns: 1fr; }
-      .public-runner-stats { gap: 8px; }
-      .public-runner-km { min-width: 64px; font-size: 0.84rem; }
+      .podium-categories, .podium-fallback, .form-row-2, .choice-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -700,67 +165,45 @@
     </div>
 
     <nav class="tabs is-public" id="mainTabs" role="tablist">
-      <button class="tab-btn active" data-tab="overview">Live-Übersicht</button>
-      <button class="tab-btn" data-tab="laps" id="lapsTabBtn" style="display:none;">Runden eintragen</button>
-      <button class="tab-btn" data-tab="donate" id="donateTabBtn" style="display:none;">Spende eintragen</button>
-      <button class="tab-btn" data-tab="orga">Orga-Bereich</button>
+      <button type="button" class="tab-btn active" data-tab="overview">Live-Übersicht</button>
+      <button type="button" class="tab-btn" data-tab="laps" id="lapsTabBtn" style="display:none;">Runden eintragen</button>
+      <button type="button" class="tab-btn" data-tab="donate" id="donateTabBtn" style="display:none;">Spende eintragen</button>
+      <button type="button" class="tab-btn" data-tab="orga">Orga-Bereich</button>
     </nav>
 
-    <!-- TAB 1: LIVE-ÜBERSICHT -->
     <section id="tab-overview" class="panel active">
       <div class="refresh-bar">
         <span id="lastUpdatedLabel">Lade Daten …</span>
-        <div class="refresh-actions">
-          <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
-            <input type="checkbox" id="autoRefreshToggle" />
-            Auto-Refresh (60 s)
-          </label>
-          <button class="btn btn-secondary btn-sm" id="refreshBtn">Aktualisieren</button>
-        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="refreshBtn">Aktualisieren</button>
       </div>
-
       <div class="stats-grid">
         <div class="stat-box stat-hero">
           <div class="stat-label">Gesamtspenden</div>
-          <div class="stat-value" id="statMoney">0,00 €</div>
+          <div class="stat-value" id="statMoney">–</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">Gesamtkilometer</div>
-          <div class="stat-value" id="statKm">0,00 km</div>
+          <div class="stat-value" id="statKm">–</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">Gesamtrunden</div>
-          <div class="stat-value" id="statLaps">0</div>
+          <div class="stat-value" id="statLaps">–</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">Läufer</div>
-          <div class="stat-value" id="statRunners">0</div>
+          <div class="stat-value" id="statRunners">–</div>
         </div>
       </div>
-
       <div class="card">
         <div class="podium-header">
           <h2 id="podiumTitle">Top 3 Frauen &amp; Top 3 Männer</h2>
           <span class="podium-tag">Bestimmen die Spendenzwecke</span>
         </div>
-        <div id="podiumContainer"></div>
+        <div id="podiumContainer"><div class="muted">Lade Podium …</div></div>
         <p id="tieNote" class="muted mt-8 mb-0" style="display:none;"></p>
-      </div>
-
-      <div class="card">
-        <h2>Alle Läufer – Runden &amp; Kilometer</h2>
-        <div class="controls-row">
-          <input type="text" id="publicRunnerSearch" placeholder="Läufer suchen …" style="flex:1; min-width:200px;" />
-          <div class="filter-pills">
-            <button type="button" class="pill active" data-runner-sort="laps">Meiste Runden</button>
-            <button type="button" class="pill" data-runner-sort="alpha">A–Z</button>
-          </div>
-        </div>
-        <div id="publicRunnerList" class="public-runner-list"></div>
       </div>
     </section>
 
-    <!-- TAB 2: RUNDEN EINTRAGEN (NUR ORGA) -->
     <section id="tab-laps" class="panel">
       <div class="card">
         <h2>Neuen Läufer anlegen (nur Orga)</h2>
@@ -779,38 +222,259 @@
           <button type="submit" class="btn" id="addRunnerBtn">Läufer eintragen</button>
         </form>
       </div>
-
       <div class="card">
         <h2>Runden zählen (+1 / −1)</h2>
-        <div class="controls-row">
-          <input type="text" id="runnerSearch" placeholder="Läufer suchen …" />
-        </div>
+        <div class="form-group"><input type="text" id="runnerSearch" placeholder="Läufer suchen …" /></div>
         <div id="runnerLapList"></div>
       </div>
     </section>
 
-    <!-- TAB 3: SPENDE EINTRAGEN (NUR ORGA) -->
     <section id="tab-donate" class="panel">
       <div class="card">
         <h2>Spende eintragen (nur Orga)</h2>
-        <p class="muted" style="margin-top:0;">Einzelne Spenden sind ausschließlich im Orga-Bereich sichtbar. Öffentlich wird nur die automatisch aktualisierte Gesamtspendensumme angezeigt.</p>
+        <p class="muted" style="margin-top:0;">Einzelne Spenden sind nur im Orga-Bereich sichtbar. Öffentlich erscheint nur die Gesamtsumme.</p>
         <form id="addDonationForm">
           <div class="form-group">
             <label for="sponsorName">Name des Sponsors *</label>
-            <input type="text" id="sponsorName" placeholder="z. B. Thomas K." maxlength="80" required />
+            <input type="text" id="sponsorName" maxlength="80" required />
           </div>
-
           <div class="form-group">
             <label>Spendenart *</label>
             <div class="choice-grid">
               <label class="choice-card selected" id="typePerLapCard">
                 <input type="radio" name="donationType" value="per_lap" checked />
-                <div>
-                  <div class="choice-title">Pro Runde von Läufer X</div>
-                  <div class="choice-desc">Betrag × ganze Runden des Läufers</div>
-                </div>
+                <div><div class="choice-title">Pro Runde von Läufer X</div><div class="choice-desc">Betrag × ganze Runden</div></div>
               </label>
               <label class="choice-card" id="typeFlatCard">
                 <input type="radio" name="donationType" value="flat" />
-                <div>
-                  <div class="choice-title">Pauschalbetrag
+                <div><div class="choice-title">Pauschalbetrag</div><div class="choice-desc">Fester Betrag</div></div>
+              </label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="donationAmount">Betrag in € *</label>
+            <input type="text" inputmode="decimal" id="donationAmount" placeholder="z. B. 5 oder 2,50" required />
+          </div>
+          <div id="runnerSelectBlock" class="form-group">
+            <label for="donationRunnerSelect">Für welchen Läufer? *</label>
+            <select id="donationRunnerSelect"></select>
+            <label style="display:flex; align-items:center; gap:8px; margin-top:10px; font-weight:500;">
+              <input type="checkbox" id="createRunnerInlineToggle" style="width:auto;" />
+              Läufer neu anlegen
+            </label>
+            <div id="inlineRunnerBox" style="display:none; margin-top:8px;">
+              <input type="text" id="inlineRunnerName" placeholder="Vorname + Initiale Nachname" maxlength="60" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Interne Markierung</label>
+            <div class="choice-grid">
+              <label class="choice-card selected" id="visPrivateCard">
+                <input type="radio" name="donationVisibility" value="private" checked />
+                <div><div class="choice-title">Nicht öffentlich</div><div class="choice-desc">Standard</div></div>
+              </label>
+              <label class="choice-card" id="visPublicCard">
+                <input type="radio" name="donationVisibility" value="public" />
+                <div><div class="choice-title">Öffentlich markiert</div><div class="choice-desc">Aktuell ausgeblendet</div></div>
+              </label>
+            </div>
+          </div>
+          <div class="preview-box" id="donationPreview">Vorschau: Bitte Felder ausfüllen.</div>
+          <button type="submit" class="btn" id="submitDonationBtn">Spende speichern</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="tab-orga" class="panel">
+      <div id="orgaLoginCard" class="card">
+        <h2>Orga-Login</h2>
+        <p class="muted" style="margin-top:0;">Nur für das Organisationsteam (E-Mail &amp; Passwort aus Firebase Authentication).</p>
+        <form id="loginForm" style="max-width:420px;">
+          <div class="form-group"><label for="loginEmail">E-Mail</label><input type="email" id="loginEmail" required /></div>
+          <div class="form-group"><label for="loginPassword">Passwort</label><input type="password" id="loginPassword" required /></div>
+          <button type="submit" class="btn" id="loginBtn">Anmelden</button>
+        </form>
+      </div>
+
+      <div id="orgaContent" style="display:none;">
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+            <div>
+              <h2 class="mb-0">Orga-Verwaltung</h2>
+              <p class="muted mb-0" id="orgaSummaryLine"></p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" class="btn btn-secondary btn-sm" id="initDbBtn">Datenbank initialisieren</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="exportDonationsBtn">CSV Spenden</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="exportRunnersBtn">CSV Läufer</button>
+              <button type="button" class="btn btn-danger btn-sm" id="resetAllBtn">Alle Daten leeren</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="logoutBtn">Abmelden</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Top 3 Frauen &amp; Top 3 Männer festlegen</h3>
+          <form id="orgaPodiumForm">
+            <div class="form-row-2">
+              <div class="orga-podium-box box-women">
+                <h4>Top 3 Frauen</h4>
+                <div class="form-group"><label for="podiumW1">1. Platz</label><select id="podiumW1"></select></div>
+                <div class="form-group"><label for="podiumW2">2. Platz</label><select id="podiumW2"></select></div>
+                <div class="form-group"><label for="podiumW3">3. Platz</label><select id="podiumW3"></select></div>
+                <div class="form-group mb-0"><label for="podiumWNote">Optionaler Vermerk</label><input type="text" id="podiumWNote" maxlength="140" placeholder="z. B. Platz 3 nach Pace entschieden" /></div>
+              </div>
+              <div class="orga-podium-box box-men">
+                <h4>Top 3 Männer</h4>
+                <div class="form-group"><label for="podiumM1">1. Platz</label><select id="podiumM1"></select></div>
+                <div class="form-group"><label for="podiumM2">2. Platz</label><select id="podiumM2"></select></div>
+                <div class="form-group"><label for="podiumM3">3. Platz</label><select id="podiumM3"></select></div>
+                <div class="form-group mb-0"><label for="podiumMNote">Optionaler Vermerk</label><input type="text" id="podiumMNote" maxlength="140" placeholder="z. B. Platz 3 nach Pace entschieden" /></div>
+              </div>
+            </div>
+            <div class="mt-12" style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="submit" class="btn" id="savePodiumBtn">Gewinner speichern</button>
+              <button type="button" class="btn btn-secondary" id="clearPodiumBtn">Auswahl leeren</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Läufer-Übersicht</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Läufer</th><th class="num">Runden</th><th class="num">km</th><th class="num">Spenden (#)</th><th class="num">Erlaufen</th><th>Aktionen</th></tr></thead>
+              <tbody id="orgaRunnerTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Alle Spenden (nur Orga)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Sponsor</th><th>Bedingung</th><th>Läufer</th><th class="num">Betrag</th><th>Status</th><th>Aktionen</th></tr></thead>
+              <tbody id="orgaDonationTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="editRunnerModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Läufer bearbeiten</h3>
+      <form id="editRunnerForm">
+        <input type="hidden" id="editRunnerId" />
+        <div class="form-group"><label for="editRunnerName">Name</label><input type="text" id="editRunnerName" maxlength="60" required /></div>
+        <div class="form-group"><label for="editRunnerLaps">Ganze Runden (0–30)</label><input type="number" id="editRunnerLaps" min="0" max="30" step="1" required /></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close="editRunnerModal">Abbrechen</button>
+          <button type="submit" class="btn">Speichern</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="editDonationModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Spende bearbeiten</h3>
+      <form id="editDonationForm">
+        <input type="hidden" id="editDonationId" />
+        <input type="hidden" id="editDonationWasPublic" />
+        <div class="form-group"><label for="editSponsorName">Sponsor</label><input type="text" id="editSponsorName" maxlength="80" required /></div>
+        <div class="form-group"><label for="editDonationType">Typ</label><select id="editDonationType"><option value="per_lap">Pro Runde</option><option value="flat">Pauschal</option></select></div>
+        <div class="form-group" id="editRunnerGroup"><label for="editDonationRunner">Läufer</label><select id="editDonationRunner"></select></div>
+        <div class="form-group"><label for="editDonationAmount">Betrag (€)</label><input type="text" inputmode="decimal" id="editDonationAmount" required /></div>
+        <div class="form-group"><label for="editDonationVis">Markierung</label><select id="editDonationVis"><option value="private">Nicht öffentlich</option><option value="public">Öffentlich markiert</option></select></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close="editDonationModal">Abbrechen</button>
+          <button type="submit" class="btn">Speichern</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Basis-UI & Fehleranzeige: funktioniert auch ohne Firebase -->
+  <script>
+    window.__appStarted = false;
+    window.__isOrga = false;
+    window.__activateTab = function(name) {
+      if ((name === "laps" || name === "donate") && !window.__isOrga) return;
+      document.querySelectorAll(".tab-btn").forEach(function(b) {
+        b.classList.toggle("active", b.dataset.tab === name);
+      });
+      document.querySelectorAll(".panel").forEach(function(p) {
+        p.classList.toggle("active", p.id === "tab-" + name);
+      });
+    };
+    document.querySelectorAll(".tab-btn").forEach(function(btn) {
+      btn.addEventListener("click", function() { window.__activateTab(btn.dataset.tab); });
+    });
+    function __showErr(html) {
+      var b = document.getElementById("setupBanner");
+      if (b) { b.style.display = "block"; b.innerHTML = html; }
+    }
+    window.addEventListener("error", function(e) {
+      if (e && e.message && e.message.indexOf("favicon") === -1) {
+        __showErr("Code-Fehler: <code>" + String(e.message).replace(/</g, "&lt;") + "</code>");
+      }
+    });
+    window.addEventListener("unhandledrejection", function(e) {
+      var msg = e && e.reason ? (e.reason.message || String(e.reason)) : "Unbekannter Fehler";
+      __showErr("Verbindungsfehler: <code>" + String(msg).replace(/</g, "&lt;") + "</code>");
+    });
+    setTimeout(function() {
+      if (!window.__appStarted) {
+        var lbl = document.getElementById("lastUpdatedLabel");
+        if (lbl) lbl.textContent = "Firebase konnte nicht gestartet werden";
+        __showErr("<strong>Firebase-Modul wurde nicht geladen.</strong> Prüfe, ob <strong>Pi-hole, VPN oder Adblocker</strong> <code>www.gstatic.com</code> blockiert, oder teste im Inkognito-Fenster / über mobiles Netz.");
+      }
+    }, 6000);
+  </script>
+
+  <script type="module">
+    window.__appStarted = true;
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, collection, writeBatch, runTransaction, serverTimestamp, deleteField } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAufiSwYbXxLwzkbJJEsMj79Dsn6rHu0qs",
+      authDomain: "schachti-spendenlauf.firebaseapp.com",
+      projectId: "schachti-spendenlauf",
+      storageBucket: "schachti-spendenlauf.firebasestorage.app",
+      messagingSenderId: "973851082781",
+      appId: "1:973851082781:web:e17432df1f5409a32d06f4"
+    };
+
+    const KM_PER_LAP = 3.68;
+    const eurFmt = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" });
+    const kmFmt = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    const makeId = (p) => `${p}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+    const emptyPodium = () => ({ women: ["", "", ""], men: ["", "", ""], womenNote: "", menNote: "" });
+    const withTimeout = (p, ms, label) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(`Zeitüberschreitung (${label}) – prüfe Internet, VPN oder Pi-hole.`)), ms))]);
+
+    function parseEuro(raw) {
+      const n = Number(String(raw ?? "").trim().replace(/\s/g, "").replace(",", "."));
+      return Number.isFinite(n) && n > 0 && n <= 50000 ? Math.round(n * 100) / 100 : null;
+    }
+
+    function normalizePodium(d) {
+      if (!d) return emptyPodium();
+      const norm = (a) => [0, 1, 2].map((i) => (Array.isArray(a) && typeof a[i] === "string" ? a[i] : ""));
+      return { women: norm(d.women), men: norm(d.men), womenNote: typeof d.womenNote === "string" ? d.womenNote : "", menNote: typeof d.menNote === "string" ? d.menNote : "" };
+    }
+
+    let toastTimer = null;
+    function showToast(msg, isErr = false) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.className = "toast show" + (isErr ? " error" : "");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {

@@ -6,24 +6,28 @@
   <title>Spendenlauf – Live-Übersicht &amp; Eintragung</title>
   <style>
     :root {
-      --bg: #f4f6f5;
+      --bg: #f3f6f5;
       --surface: #ffffff;
-      --surface-alt: #f0f4f3;
+      --surface-alt: #f1f5f4;
       --border: #dce4e1;
-      --text: #182320;
-      --muted: #5a6c67;
+      --text: #16221f;
+      --muted: #586a65;
       --primary: #0f766e;
       --primary-hover: #0d5f59;
       --primary-soft: #e6f4f2;
+      --women-accent: #9d174d;
+      --women-soft: #fdf2f8;
+      --women-border: #fbcfe8;
+      --men-accent: #0f766e;
+      --men-soft: #f0fdfa;
+      --men-border: #99f6e4;
       --danger: #b91c1c;
       --danger-soft: #fef2f2;
       --amber: #b45309;
       --amber-soft: #fef3c7;
-      --gold: #d97706;
-      --silver: #64748b;
-      --bronze: #a16207;
-      --radius: 12px;
-      --shadow: 0 2px 10px rgba(24, 35, 32, 0.06);
+      --radius: 14px;
+      --shadow: 0 2px 12px rgba(22, 34, 31, 0.06);
+      --shadow-md: 0 6px 20px rgba(22, 34, 31, 0.08);
     }
 
     * { box-sizing: border-box; }
@@ -33,19 +37,21 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
     }
 
     .container {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 16px 16px 48px;
+      padding: 18px 16px 56px;
     }
 
+    /* Header */
     header {
-      background: linear-gradient(135deg, #0f766e, #115e59);
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 55%, #134e4a 100%);
       color: #fff;
-      padding: 20px 16px;
-      box-shadow: var(--shadow);
+      padding: 24px 16px;
+      box-shadow: var(--shadow-md);
     }
     .header-inner {
       max-width: 1080px;
@@ -58,84 +64,116 @@
     }
     header h1 {
       margin: 0;
-      font-size: 1.45rem;
-      letter-spacing: -0.01em;
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
     }
-    header p {
-      margin: 2px 0 0;
-      font-size: 0.9rem;
-      opacity: 0.9;
+    .header-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .header-pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #f0fdfa;
+      backdrop-filter: blur(4px);
     }
 
+    /* Navigation Tabs */
     .tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      margin: 16px 0;
+      margin: 18px 0;
     }
     .tab-btn {
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
       padding: 11px 10px;
-      border-radius: 10px;
+      border-radius: 11px;
       font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
       text-align: center;
     }
-    .tab-btn:hover { border-color: var(--primary); }
+    .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
     .tab-btn.active {
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
+      box-shadow: 0 3px 10px rgba(15, 118, 110, 0.24);
     }
 
     .panel { display: none; }
     .panel.active { display: block; }
 
+    /* Cards */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 20px;
       box-shadow: var(--shadow);
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
     .card h2 {
-      margin: 0 0 12px;
-      font-size: 1.15rem;
+      margin: 0 0 14px;
+      font-size: 1.18rem;
+      letter-spacing: -0.01em;
     }
     .card h3 {
-      margin: 0 0 10px;
+      margin: 0 0 12px;
       font-size: 1rem;
     }
 
+    /* Stats */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
     .stat-box {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px 16px;
+      padding: 16px 18px;
       box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-box.stat-hero {
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+      border-color: #0f766e;
+      color: #fff;
     }
     .stat-label {
-      font-size: 0.8rem;
+      font-size: 0.76rem;
+      font-weight: 700;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
+    }
+    .stat-box.stat-hero .stat-label {
+      color: rgba(255, 255, 255, 0.82);
     }
     .stat-value {
-      font-size: 1.5rem;
-      font-weight: 700;
-      margin-top: 4px;
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-top: 6px;
       color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .stat-box.stat-hero .stat-value {
+      color: #fff;
     }
 
     .refresh-bar {
@@ -144,7 +182,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--muted);
       margin-bottom: 14px;
     }
@@ -155,36 +193,211 @@
       flex-wrap: wrap;
     }
 
-    .podium-grid {
+    /* Podium Section (Top 3 Frauen & Männer) */
+    .podium-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .podium-header h2 { margin: 0; }
+    .podium-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .podium-categories {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .category-card {
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: #fff;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .category-card.cat-women { border-color: var(--women-border); }
+    .category-card.cat-men { border-color: var(--men-border); }
+
+    .category-head {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+    .cat-women .category-head {
+      background: linear-gradient(90deg, var(--women-soft), #fff);
+      color: var(--women-accent);
+      border-bottom: 1px solid var(--women-border);
+    }
+    .cat-men .category-head {
+      background: linear-gradient(90deg, var(--men-soft), #fff);
+      color: var(--men-accent);
+      border-bottom: 1px solid var(--men-border);
+    }
+    .category-sub {
+      font-size: 0.75rem;
+      font-weight: 600;
+      opacity: 0.75;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .rank-list {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+    .rank-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #fafcfb;
+      transition: transform 0.12s ease;
+    }
+    .rank-row.rank-1 {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #f59e0b;
+      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.12);
+    }
+    .rank-row.rank-2 {
+      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      border-color: #cbd5e1;
+    }
+    .rank-row.rank-3 {
+      background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+      border-color: #fdba74;
+    }
+    .rank-row.rank-empty {
+      background: #f9fafb;
+      border-style: dashed;
+      border-color: #d1d5db;
+      opacity: 0.72;
+    }
+
+    .rank-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .medal {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+    .medal-1 { background: linear-gradient(135deg, #f59e0b, #b45309); }
+    .medal-2 { background: linear-gradient(135deg, #94a3b8, #475569); }
+    .medal-3 { background: linear-gradient(135deg, #d97706, #92400e); }
+
+    .rank-identity { min-width: 0; }
+    .rank-name {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rank-row.rank-1 .rank-name { font-size: 1.07rem; }
+    .rank-place-label {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .rank-metrics {
+      text-align: right;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .rank-laps {
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+    .rank-km {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .category-note {
+      margin: 0 12px 12px;
+      padding: 8px 11px;
+      border-radius: 9px;
+      background: #f8faf9;
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      line-height: 1.35;
+    }
+    .note-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--border);
+      color: var(--text);
+      font-size: 0.72rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Fallback Live Podium (when no manual winners set) */
+    .podium-fallback {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
     }
-    .podium-item {
-      border-radius: 10px;
-      padding: 14px;
+    .fallback-item {
+      border-radius: 11px;
+      padding: 15px 12px;
       border: 1px solid var(--border);
       background: var(--surface-alt);
       text-align: center;
     }
-    .podium-1 { border-color: #f59e0b; background: #fffbeb; }
-    .podium-2 { border-color: #94a3b8; background: #f8fafc; }
-    .podium-3 { border-color: #d97706; background: #fefce8; }
-    .rank-badge {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 2px 10px;
-      border-radius: 999px;
-      color: #fff;
-      margin-bottom: 6px;
-    }
-    .podium-1 .rank-badge { background: var(--gold); }
-    .podium-2 .rank-badge { background: var(--silver); }
-    .podium-3 .rank-badge { background: var(--bronze); }
-    .podium-name { font-size: 1.1rem; font-weight: 700; }
-    .podium-meta { font-size: 0.9rem; color: var(--muted); margin-top: 2px; }
+    .fallback-1 { border-color: #f59e0b; background: linear-gradient(180deg, #fffbeb, #fef3c7); }
+    .fallback-2 { border-color: #cbd5e1; background: #f8fafc; }
+    .fallback-3 { border-color: #fdba74; background: #fff7ed; }
 
+    /* Controls & Forms */
     .controls-row {
       display: flex;
       flex-wrap: wrap;
@@ -201,8 +414,8 @@
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.95rem;
+      border-radius: 9px;
+      font-size: 0.94rem;
       background: #fff;
       color: var(--text);
     }
@@ -214,15 +427,30 @@
     .form-group { margin-bottom: 14px; }
     .form-group label {
       display: block;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       font-weight: 600;
       margin-bottom: 5px;
     }
     .form-row-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 14px;
     }
+
+    .orga-podium-box {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px;
+      background: #fafcfb;
+    }
+    .orga-podium-box.box-women { border-color: var(--women-border); background: #fffbfd; }
+    .orga-podium-box.box-men { border-color: var(--men-border); background: #f8fefe; }
+    .orga-podium-box h4 {
+      margin: 0 0 12px;
+      font-size: 0.96rem;
+    }
+    .box-women h4 { color: var(--women-accent); }
+    .box-men h4 { color: var(--men-accent); }
 
     .choice-grid {
       display: grid;
@@ -249,7 +477,7 @@
 
     .btn {
       border: none;
-      border-radius: 8px;
+      border-radius: 9px;
       padding: 10px 15px;
       font-size: 0.92rem;
       font-weight: 600;
@@ -266,10 +494,7 @@
       border: 1px solid var(--border);
     }
     .btn-secondary:hover:not(:disabled) { background: #e2e8e6; }
-    .btn-danger {
-      background: var(--danger);
-      color: #fff;
-    }
+    .btn-danger { background: var(--danger); color: #fff; }
     .btn-danger:hover:not(:disabled) { background: #991b1b; }
     .btn-sm { padding: 6px 10px; font-size: 0.82rem; }
 
@@ -289,30 +514,37 @@
       border-color: var(--primary);
     }
 
+    /* Donation List */
     .donation-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
     }
     .donation-item {
       border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
       border-radius: 10px;
-      padding: 11px 14px;
+      padding: 12px 15px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
       background: #fff;
     }
+    .donation-item.is-flat {
+      border-left-color: #64748b;
+    }
     .donation-text { font-size: 0.95rem; }
-    .donation-sub { font-size: 0.82rem; color: var(--muted); }
+    .donation-sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
     .donation-sum {
-      font-weight: 700;
+      font-weight: 800;
       color: var(--primary);
       white-space: nowrap;
-      font-size: 1rem;
+      font-size: 1.02rem;
+      font-variant-numeric: tabular-nums;
     }
 
+    /* Runner Laps List */
     .runner-row {
       display: flex;
       align-items: center;
@@ -320,23 +552,14 @@
       gap: 12px;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 10px 13px;
       margin-bottom: 8px;
       background: #fff;
     }
     .runner-info .runner-name { font-weight: 700; }
-    .runner-info .runner-meta { font-size: 0.84rem; color: var(--muted); }
-    .lap-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .lap-count {
-      min-width: 34px;
-      text-align: center;
-      font-weight: 700;
-      font-size: 1.05rem;
-    }
+    .runner-info .runner-meta { font-size: 0.84rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .lap-controls { display: flex; align-items: center; gap: 8px; }
+    .lap-count { min-width: 34px; text-align: center; font-weight: 700; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
     .lap-btn {
       width: 40px;
       height: 36px;
@@ -348,11 +571,7 @@
       font-size: 1.05rem;
       cursor: pointer;
     }
-    .lap-btn.plus {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
+    .lap-btn.plus { background: var(--primary); border-color: var(--primary); color: #fff; }
     .lap-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .preview-box {
@@ -377,11 +596,13 @@
     .badge-btn { cursor: pointer; border: 1px solid transparent; }
     .badge-btn:hover { border-color: currentColor; }
 
+    /* Tables */
     .table-wrap { overflow-x: auto; }
     table {
       width: 100%;
       border-collapse: collapse;
       font-size: 0.88rem;
+      font-variant-numeric: tabular-nums;
     }
     th, td {
       padding: 9px 10px;
@@ -402,7 +623,6 @@
       font-size: 0.9rem;
       margin-bottom: 14px;
     }
-    .notice-info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; }
     .notice-warn { background: var(--amber-soft); border: 1px solid #fcd34d; color: #78350f; }
     .notice-err { background: var(--danger-soft); border: 1px solid #fecaca; color: var(--danger); }
 
@@ -410,11 +630,11 @@
       position: fixed;
       bottom: 18px;
       right: 18px;
-      background: #182320;
+      background: #16221f;
       color: #fff;
       padding: 11px 16px;
       border-radius: 10px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
       font-size: 0.9rem;
       opacity: 0;
       transform: translateY(10px);
@@ -446,20 +666,16 @@
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
     }
     .modal h3 { margin: 0 0 14px; }
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 16px;
-    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
 
     .muted { color: var(--muted); font-size: 0.86rem; }
     .mt-8 { margin-top: 8px; }
+    .mt-12 { margin-top: 12px; }
     .mb-0 { margin-bottom: 0; }
 
-    @media (max-width: 720px) {
+    @media (max-width: 760px) {
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      .podium-grid { grid-template-columns: 1fr; }
+      .podium-categories, .podium-fallback { grid-template-columns: 1fr; }
       .tabs { grid-template-columns: repeat(2, 1fr); }
       .form-row-2, .choice-grid { grid-template-columns: 1fr; }
       .donation-item { flex-direction: column; align-items: flex-start; }
@@ -471,9 +687,13 @@
     <div class="header-inner">
       <div>
         <h1>Spendenlauf – Live-Portal</h1>
-        <p>3,68 km pro Runde &bull; 3 Stunden Laufzeit &bull; nur ganze Runden</p>
+        <div class="header-pills">
+          <span class="header-pill">3,68 km pro Runde</span>
+          <span class="header-pill">3 Stunden Laufzeit</span>
+          <span class="header-pill">Ganze Runden</span>
+        </div>
       </div>
-      <div id="authHeaderStatus" style="font-size:0.84rem; opacity:0.9;"></div>
+      <div id="authHeaderStatus" style="font-size:0.84rem; opacity:0.92;"></div>
     </div>
   </header>
 
@@ -504,7 +724,7 @@
       </div>
 
       <div class="stats-grid">
-        <div class="stat-box">
+        <div class="stat-box stat-hero">
           <div class="stat-label">Gesamtspenden</div>
           <div class="stat-value" id="statMoney">0,00 €</div>
         </div>
@@ -523,8 +743,11 @@
       </div>
 
       <div class="card">
-        <h2>Top 3 (bestimmen den Spendenzweck)</h2>
-        <div id="podiumContainer" class="podium-grid"></div>
+        <div class="podium-header">
+          <h2 id="podiumTitle">Top 3 Frauen &amp; Top 3 Männer</h2>
+          <span class="podium-tag">Bestimmen die Spendenzwecke</span>
+        </div>
+        <div id="podiumContainer"></div>
         <p id="tieNote" class="muted mt-8 mb-0" style="display:none;"></p>
       </div>
 
@@ -684,6 +907,61 @@
           </div>
         </div>
 
+        <!-- NEUE PODIUM-VERWALTUNG -->
+        <div class="card">
+          <h3>Top 3 Frauen &amp; Top 3 Männer festlegen</h3>
+          <p class="muted" style="margin-top:0;">
+            Wähle die 6 Gewinner aus (sortiert nach meisten Runden oben). Runden und Kilometer werden automatisch übernommen. Solange niemand gewählt ist, zeigt die Startseite den automatischen Gesamt-Zwischenstand.
+          </p>
+          <form id="orgaPodiumForm">
+            <div class="form-row-2">
+              <div class="orga-podium-box box-women">
+                <h4>Top 3 Frauen</h4>
+                <div class="form-group">
+                  <label for="podiumW1">1. Platz Frauen</label>
+                  <select id="podiumW1"></select>
+                </div>
+                <div class="form-group">
+                  <label for="podiumW2">2. Platz Frauen</label>
+                  <select id="podiumW2"></select>
+                </div>
+                <div class="form-group">
+                  <label for="podiumW3">3. Platz Frauen</label>
+                  <select id="podiumW3"></select>
+                </div>
+                <div class="form-group mb-0">
+                  <label for="podiumWNote">Optionaler Vermerk (Frauen)</label>
+                  <input type="text" id="podiumWNote" maxlength="140" placeholder="z. B. Platz 3 bei Rundengleichstand nach Pace entschieden" />
+                </div>
+              </div>
+
+              <div class="orga-podium-box box-men">
+                <h4>Top 3 Männer</h4>
+                <div class="form-group">
+                  <label for="podiumM1">1. Platz Männer</label>
+                  <select id="podiumM1"></select>
+                </div>
+                <div class="form-group">
+                  <label for="podiumM2">2. Platz Männer</label>
+                  <select id="podiumM2"></select>
+                </div>
+                <div class="form-group">
+                  <label for="podiumM3">3. Platz Männer</label>
+                  <select id="podiumM3"></select>
+                </div>
+                <div class="form-group mb-0">
+                  <label for="podiumMNote">Optionaler Vermerk (Männer)</label>
+                  <input type="text" id="podiumMNote" maxlength="140" placeholder="z. B. Platz 3 bei Rundengleichstand nach Pace entschieden" />
+                </div>
+              </div>
+            </div>
+            <div class="mt-12" style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="submit" class="btn" id="savePodiumBtn">Gewinner speichern</button>
+              <button type="button" class="btn btn-secondary" id="clearPodiumBtn">Auswahl leeren</button>
+            </div>
+          </form>
+        </div>
+
         <div class="card">
           <h3>Läufer-Übersicht (inkl. automatisch berechneter Spendensumme)</h3>
           <div class="table-wrap">
@@ -812,22 +1090,14 @@
       deleteField
     } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-    // HIER DEINE FIREBASE-KONFIGURATION EINTRAGEN:
-   // Import the functions you need from the SDKs you need
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
-
-// Your web app's Firebase configuration
-const firebaseConfig = {
-  apiKey: "AIzaSyAufiSwYbXxLwzkbJJEsMj79Dsn6rHu0qs",
-  authDomain: "schachti-spendenlauf.firebaseapp.com",
-  projectId: "schachti-spendenlauf",
-  storageBucket: "schachti-spendenlauf.firebasestorage.app",
-  messagingSenderId: "973851082781",
-  appId: "1:973851082781:web:e17432df1f5409a32d06f4"
-};
-
-// Initialize Firebase
+    const firebaseConfig = {
+      apiKey: "AIzaSyAufiSwYbXxLwzkbJJEsMj79Dsn6rHu0qs",
+      authDomain: "schachti-spendenlauf.firebaseapp.com",
+      projectId: "schachti-spendenlauf",
+      storageBucket: "schachti-spendenlauf.firebasestorage.app",
+      messagingSenderId: "973851082781",
+      appId: "1:973851082781:web:e17432df1f5409a32d06f4"
+    };
 
     const KM_PER_LAP = 3.68;
     const eurFmt = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" });
@@ -835,13 +1105,22 @@ const firebaseConfig = {
 
     const isConfigured = !String(firebaseConfig.apiKey || "").startsWith("DEIN_");
     let app, auth, db;
-    let runnersRef, publicDonationsRef, privateAmountsRef;
+    let runnersRef, publicDonationsRef, privateAmountsRef, podiumRef;
+
+    const emptyPodium = () => ({
+      women: ["", "", ""],
+      men: ["", "", ""],
+      womenNote: "",
+      menNote: ""
+    });
 
     const state = {
-      runners: {},          // id -> { name, laps, createdAt }
-      publicDonations: {},  // id -> { sponsor, type, amount, runnerId, createdAt }
-      privateAmounts: {},   // id -> { type, amount, runnerId, createdAt }
-      privateDonations: {}, // id -> { sponsor, type, amount, runnerId, createdAt } (only admin)
+      runners: {},
+      publicDonations: {},
+      privateAmounts: {},
+      privateDonations: {},
+      podium: emptyPodium(),
+      podiumFormDirty: false,
       initialized: false,
       user: null,
       donationFilter: "all",
@@ -871,6 +1150,17 @@ const firebaseConfig = {
       return Math.round(num * 100) / 100;
     }
 
+    function normalizePodium(data) {
+      if (!data) return emptyPodium();
+      const normArr = (arr) => [0, 1, 2].map((i) => (Array.isArray(arr) && typeof arr[i] === "string" ? arr[i] : ""));
+      return {
+        women: normArr(data.women),
+        men: normArr(data.men),
+        womenNote: typeof data.womenNote === "string" ? data.womenNote : "",
+        menNote: typeof data.menNote === "string" ? data.menNote : ""
+      };
+    }
+
     let toastTimer = null;
     function showToast(msg, isError = false) {
       const el = $("toast");
@@ -882,7 +1172,7 @@ const firebaseConfig = {
 
     function errMessage(err) {
       const code = err?.code || "";
-      if (code === "permission-denied") return "Zugriff verweigert – bitte Eingaben oder Orga-Login prüfen.";
+      if (code === "permission-denied") return "Zugriff verweigert – bitte Firestore-Regeln oder Orga-Login prüfen.";
       if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
         return "E-Mail oder Passwort stimmt nicht.";
       }
@@ -900,6 +1190,11 @@ const firebaseConfig = {
       return Object.entries(state.runners)
         .map(([id, r]) => ({ id, ...r }))
         .sort((a, b) => a.name.localeCompare(b.name, "de"));
+    }
+
+    function hasManualPodium() {
+      const ids = [...state.podium.women, ...state.podium.men];
+      return ids.some((id) => id && state.runners[id]);
     }
 
     function calcDonationTotal(d) {
@@ -950,14 +1245,15 @@ const firebaseConfig = {
       };
     }
 
-    // ---- Daten laden (nur 3 Reads öffentlich!) ----
+    // ---- Daten laden (4 Reads öffentlich) ----
     async function loadData() {
       if (!isConfigured) return;
       try {
-        const [rSnap, pubSnap, privAmtSnap] = await Promise.all([
+        const [rSnap, pubSnap, privAmtSnap, podSnap] = await Promise.all([
           getDoc(runnersRef),
           getDoc(publicDonationsRef),
-          getDoc(privateAmountsRef)
+          getDoc(privateAmountsRef),
+          getDoc(podiumRef).catch(() => null)
         ]);
 
         state.initialized = rSnap.exists() && pubSnap.exists() && privAmtSnap.exists();
@@ -966,6 +1262,7 @@ const firebaseConfig = {
         state.runners = rSnap.exists() ? (rSnap.data().items || {}) : {};
         state.publicDonations = pubSnap.exists() ? (pubSnap.data().items || {}) : {};
         state.privateAmounts = privAmtSnap.exists() ? (privAmtSnap.data().items || {}) : {};
+        state.podium = podSnap && podSnap.exists() ? normalizePodium(podSnap.data()) : emptyPodium();
 
         if (state.user) {
           const privSnap = await getDocs(collection(db, "private_donations"));
@@ -994,6 +1291,59 @@ const firebaseConfig = {
       if (state.user) renderOrga();
     }
 
+    function renderCategoryCard(title, cssClass, ids, note) {
+      const rowsHtml = [0, 1, 2].map((idx) => {
+        const place = idx + 1;
+        const id = ids[idx];
+        const r = id ? state.runners[id] : null;
+        if (!r) {
+          return `
+            <div class="rank-row rank-empty">
+              <div class="rank-left">
+                <span class="medal medal-${place}">${place}</span>
+                <div class="rank-identity">
+                  <div class="rank-place-label">${place}. Platz</div>
+                  <div class="rank-name" style="color:var(--muted); font-weight:500;">Noch offen</div>
+                </div>
+              </div>
+              <div class="rank-metrics">–</div>
+            </div>
+          `;
+        }
+        return `
+          <div class="rank-row rank-${place}">
+            <div class="rank-left">
+              <span class="medal medal-${place}">${place}</span>
+              <div class="rank-identity">
+                <div class="rank-place-label">${place}. Platz</div>
+                <div class="rank-name">${esc(r.name)}</div>
+              </div>
+            </div>
+            <div class="rank-metrics">
+              <div class="rank-laps">${r.laps} ${r.laps === 1 ? "Runde" : "Runden"}</div>
+              <div class="rank-km">${kmFmt.format(r.laps * KM_PER_LAP)} km</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const cleanNote = (note || "").trim();
+      const noteHtml = cleanNote
+        ? `<div class="category-note"><span class="note-dot">i</span><span>${esc(cleanNote)}</span></div>`
+        : "";
+
+      return `
+        <div class="category-card ${cssClass}">
+          <div class="category-head">
+            <span>${esc(title)}</span>
+            <span class="category-sub">Top 3</span>
+          </div>
+          <div class="rank-list">${rowsHtml}</div>
+          ${noteHtml}
+        </div>
+      `;
+    }
+
     function renderOverview() {
       const t = calcGlobalTotals();
       $("statMoney").textContent = eurFmt.format(t.totalMoney);
@@ -1001,29 +1351,40 @@ const firebaseConfig = {
       $("statLaps").textContent = String(t.totalLaps);
       $("statRunners").textContent = String(t.runnerCount);
 
-      // Podium (Top 3)
-      const sorted = getRunnerList();
-      const top3 = sorted.slice(0, 3);
       const podiumEl = $("podiumContainer");
-      if (top3.length === 0) {
-        podiumEl.innerHTML = `<div class="muted" style="grid-column:1/-1;">Noch keine Läufer eingetragen.</div>`;
-        $("tieNote").style.display = "none";
-      } else {
-        podiumEl.innerHTML = top3.map((r, i) => `
-          <div class="podium-item podium-${i + 1}">
-            <span class="rank-badge">Platz ${i + 1}</span>
-            <div class="podium-name">${esc(r.name)}</div>
-            <div class="podium-meta">${r.laps} ${r.laps === 1 ? "Runde" : "Runden"} &bull; ${kmFmt.format(r.laps * KM_PER_LAP)} km</div>
-          </div>
-        `).join("");
+      const tieEl = $("tieNote");
 
-        const thirdLaps = top3.length === 3 ? top3[2].laps : null;
-        const tiedAfter = thirdLaps !== null && sorted.slice(3).filter((r) => r.laps === thirdLaps).length;
-        if (tiedAfter > 0) {
-          $("tieNote").textContent = `Hinweis: Gleichstand auf Platz 3 (${tiedAfter} weitere${tiedAfter === 1 ? "r Läufer" : " Läufer"} mit ${thirdLaps} Runden).`;
-          $("tieNote").style.display = "block";
+      if (hasManualPodium()) {
+        $("podiumTitle").textContent = "Top 3 Frauen & Top 3 Männer";
+        podiumEl.innerHTML = `
+          <div class="podium-categories">
+            ${renderCategoryCard("Frauen", "cat-women", state.podium.women, state.podium.womenNote)}
+            ${renderCategoryCard("Männer", "cat-men", state.podium.men, state.podium.menNote)}
+          </div>
+        `;
+        tieEl.style.display = "none";
+      } else {
+        // Fallback: Automatischer Zwischenstand, solange keine Gewinner im Orga-Bereich gewählt wurden
+        $("podiumTitle").textContent = "Aktueller Zwischenstand (Top 3 gesamt)";
+        const sorted = getRunnerList();
+        const top3 = sorted.slice(0, 3);
+        if (top3.length === 0) {
+          podiumEl.innerHTML = `<div class="muted">Noch keine Läufer eingetragen.</div>`;
+          tieEl.style.display = "none";
         } else {
-          $("tieNote").style.display = "none";
+          podiumEl.innerHTML = `
+            <div class="podium-fallback">
+              ${top3.map((r, i) => `
+                <div class="fallback-item fallback-${i + 1}">
+                  <span class="medal medal-${i + 1}" style="margin-bottom:8px;">${i + 1}</span>
+                  <div class="rank-name" style="white-space:normal;">${esc(r.name)}</div>
+                  <div class="rank-km mt-8">${r.laps} ${r.laps === 1 ? "Runde" : "Runden"} &bull; ${kmFmt.format(r.laps * KM_PER_LAP)} km</div>
+                </div>
+              `).join("")}
+            </div>
+          `;
+          tieEl.textContent = "Hinweis: Die finalen Top 3 Frauen & Top 3 Männer werden nach dem Lauf vom Orga-Team eingetragen.";
+          tieEl.style.display = "block";
         }
       }
 
@@ -1047,7 +1408,7 @@ const firebaseConfig = {
           const sum = calcDonationTotal(d);
           if (d.type === "flat") {
             return `
-              <div class="donation-item">
+              <div class="donation-item is-flat">
                 <div>
                   <div class="donation-text"><strong>${esc(d.sponsor)}</strong> spendet <strong>${eurFmt.format(d.amount)}</strong> pauschal</div>
                   <div class="donation-sub">Pauschalspende</div>
@@ -1101,21 +1462,51 @@ const firebaseConfig = {
     }
 
     function renderRunnerDropdowns() {
-      const runners = getRunnerAlphaList();
+      const runnersAlpha = getRunnerAlphaList();
       const sel = $("donationRunnerSelect");
       const prev = sel.value;
-      if (runners.length === 0) {
+      if (runnersAlpha.length === 0) {
         sel.innerHTML = `<option value="">(Noch keine Läufer angelegt)</option>`;
       } else {
         sel.innerHTML = `<option value="">– Läufer auswählen –</option>` +
-          runners.map((r) => `<option value="${esc(r.id)}">${esc(r.name)} (${r.laps} R.)</option>`).join("");
+          runnersAlpha.map((r) => `<option value="${esc(r.id)}">${esc(r.name)} (${r.laps} R.)</option>`).join("");
         if (prev && state.runners[prev]) sel.value = prev;
       }
 
       const editSel = $("editDonationRunner");
       const prevEdit = editSel.value;
-      editSel.innerHTML = runners.map((r) => `<option value="${esc(r.id)}">${esc(r.name)}</option>`).join("");
+      editSel.innerHTML = runnersAlpha.map((r) => `<option value="${esc(r.id)}">${esc(r.name)}</option>`).join("");
       if (prevEdit && state.runners[prevEdit]) editSel.value = prevEdit;
+
+      // Podium-Dropdowns im Orga-Bereich (sortiert nach meisten Runden oben)
+      const runnersByLaps = getRunnerList();
+      const podiumOptions = `<option value="">– nicht besetzt –</option>` +
+        runnersByLaps.map((r) =>
+          `<option value="${esc(r.id)}">${esc(r.name)} – ${r.laps} ${r.laps === 1 ? "Runde" : "Runden"} (${kmFmt.format(r.laps * KM_PER_LAP)} km)</option>`
+        ).join("");
+
+      const podiumSelectIds = ["podiumW1", "podiumW2", "podiumW3", "podiumM1", "podiumM2", "podiumM3"];
+      podiumSelectIds.forEach((sid) => {
+        const el = $(sid);
+        const cur = el.value;
+        el.innerHTML = podiumOptions;
+        if (state.podiumFormDirty && cur && state.runners[cur]) {
+          el.value = cur;
+        }
+      });
+    }
+
+    function syncPodiumFormFromState() {
+      if (state.podiumFormDirty) return;
+      const setSel = (id, val) => { $(id).value = val && state.runners[val] ? val : ""; };
+      setSel("podiumW1", state.podium.women[0]);
+      setSel("podiumW2", state.podium.women[1]);
+      setSel("podiumW3", state.podium.women[2]);
+      setSel("podiumM1", state.podium.men[0]);
+      setSel("podiumM2", state.podium.men[1]);
+      setSel("podiumM3", state.podium.men[2]);
+      $("podiumWNote").value = state.podium.womenNote || "";
+      $("podiumMNote").value = state.podium.menNote || "";
     }
 
     function updateDonationPreview() {
@@ -1151,7 +1542,8 @@ const firebaseConfig = {
       $("orgaSummaryLine").textContent =
         `Rundenspenden: ${eurFmt.format(t.lapDonationSum)} + Pauschalspenden: ${eurFmt.format(t.flatSum)} = Gesamt: ${eurFmt.format(t.totalMoney)}`;
 
-      // Läufer-Tabelle inkl. erlaufener Spendensumme
+      syncPodiumFormFromState();
+
       const runners = getRunnerList();
       $("orgaRunnerTable").innerHTML = runners.length === 0
         ? `<tr><td colspan="6" class="muted">Noch keine Läufer vorhanden.</td></tr>`
@@ -1172,7 +1564,6 @@ const firebaseConfig = {
             `;
           }).join("");
 
-      // Spenden-Tabelle (öffentlich + nicht öffentlich)
       const allDonations = [
         ...Object.entries(state.publicDonations).map(([id, d]) => ({ id, ...d, isPublic: true })),
         ...Object.entries(state.privateDonations).map(([id, d]) => ({ id, ...d, isPublic: false }))
@@ -1278,7 +1669,6 @@ const firebaseConfig = {
       });
     });
 
-    // Dubletten-Warnung beim Läufer-Anlegen
     $("newRunnerName").addEventListener("input", (e) => {
       const val = e.target.value.trim().toLowerCase();
       const match = val.length >= 2 && Object.values(state.runners).some((r) => r.name.toLowerCase() === val);
@@ -1291,7 +1681,6 @@ const firebaseConfig = {
       }
     });
 
-    // Neuen Läufer anlegen
     $("addRunnerForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!state.initialized) return showToast("Datenbank ist noch nicht initialisiert.", true);
@@ -1324,7 +1713,6 @@ const firebaseConfig = {
       }
     });
 
-    // +1 / -1 Klicks
     $("runnerLapList").addEventListener("click", async (e) => {
       const btn = e.target.closest(".lap-btn");
       if (!btn || btn.disabled) return;
@@ -1333,7 +1721,6 @@ const firebaseConfig = {
       btn.disabled = false;
     });
 
-    // Spendenformular UI-Umschaltung
     function syncDonationFormUI() {
       const type = document.querySelector('input[name="donationType"]:checked').value;
       const vis = document.querySelector('input[name="donationVisibility"]:checked').value;
@@ -1355,7 +1742,6 @@ const firebaseConfig = {
       $(id).addEventListener("change", updateDonationPreview);
     });
 
-    // Spende speichern
     $("addDonationForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!state.initialized) return showToast("Datenbank ist noch nicht initialisiert.", true);
@@ -1438,6 +1824,60 @@ const firebaseConfig = {
       }
     });
 
+    // Orga Podium-Formular
+    $("orgaPodiumForm").addEventListener("input", () => { state.podiumFormDirty = true; });
+    $("orgaPodiumForm").addEventListener("change", () => { state.podiumFormDirty = true; });
+
+    $("orgaPodiumForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const women = [$("podiumW1").value, $("podiumW2").value, $("podiumW3").value];
+      const men = [$("podiumM1").value, $("podiumM2").value, $("podiumM3").value];
+      const womenNote = $("podiumWNote").value.trim();
+      const menNote = $("podiumMNote").value.trim();
+
+      const hasDup = (arr) => {
+        const chosen = arr.filter(Boolean);
+        return new Set(chosen).size !== chosen.length;
+      };
+      if (hasDup(women) || hasDup(men)) {
+        return showToast("Bitte keinen Läufer doppelt in derselben Kategorie auswählen.", true);
+      }
+
+      const btn = $("savePodiumBtn");
+      btn.disabled = true;
+      try {
+        await setDoc(podiumRef, {
+          women,
+          men,
+          womenNote,
+          menNote,
+          updatedAt: serverTimestamp()
+        });
+        state.podium = { women, men, womenNote, menNote };
+        state.podiumFormDirty = false;
+        renderAll();
+        showToast("Top 3 Frauen & Männer gespeichert!");
+      } catch (err) {
+        showToast(errMessage(err), true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    $("clearPodiumBtn").addEventListener("click", async () => {
+      if (!confirm("Top-3-Auswahl wirklich leeren? Die Startseite zeigt dann wieder den automatischen Gesamt-Zwischenstand.")) return;
+      try {
+        const cleared = emptyPodium();
+        await setDoc(podiumRef, { ...cleared, updatedAt: serverTimestamp() });
+        state.podium = cleared;
+        state.podiumFormDirty = false;
+        renderAll();
+        showToast("Top-3-Auswahl wurde geleert.");
+      } catch (err) {
+        showToast(errMessage(err), true);
+      }
+    });
+
     // Orga Login / Logout
     $("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1451,6 +1891,7 @@ const firebaseConfig = {
     });
 
     $("logoutBtn").addEventListener("click", async () => {
+      state.podiumFormDirty = false;
       await signOut(auth);
       showToast("Abgemeldet.");
     });
@@ -1458,16 +1899,18 @@ const firebaseConfig = {
     // Datenbank initialisieren
     $("initDbBtn").addEventListener("click", async () => {
       try {
-        const [rSnap, pubSnap, privAmtSnap] = await Promise.all([
+        const [rSnap, pubSnap, privAmtSnap, podSnap] = await Promise.all([
           getDoc(runnersRef),
           getDoc(publicDonationsRef),
-          getDoc(privateAmountsRef)
+          getDoc(privateAmountsRef),
+          getDoc(podiumRef).catch(() => null)
         ]);
         const empty = { items: {}, lastKey: "", lastOp: "init", updatedAt: serverTimestamp() };
         const ops = [];
         if (!rSnap.exists()) ops.push(setDoc(runnersRef, empty));
         if (!pubSnap.exists()) ops.push(setDoc(publicDonationsRef, empty));
         if (!privAmtSnap.exists()) ops.push(setDoc(privateAmountsRef, empty));
+        if (!podSnap || !podSnap.exists()) ops.push(setDoc(podiumRef, { ...emptyPodium(), updatedAt: serverTimestamp() }));
         if (ops.length === 0) return showToast("Datenbank ist bereits initialisiert.");
         await Promise.all(ops);
         await loadData();
@@ -1520,7 +1963,17 @@ const firebaseConfig = {
             });
             batch.update(privateAmountsRef, upd);
           }
+          if (state.podium.women.includes(id) || state.podium.men.includes(id)) {
+            batch.set(podiumRef, {
+              women: state.podium.women.map((x) => (x === id ? "" : x)),
+              men: state.podium.men.map((x) => (x === id ? "" : x)),
+              womenNote: state.podium.womenNote,
+              menNote: state.podium.menNote,
+              updatedAt: serverTimestamp()
+            });
+          }
           await batch.commit();
+          state.podiumFormDirty = false;
           await loadData();
           showToast("Läufer gelöscht.");
         } catch (err) {
@@ -1668,7 +2121,6 @@ const firebaseConfig = {
       }
     });
 
-    // Modals schließen
     document.querySelectorAll("[data-close]").forEach((btn) => {
       btn.addEventListener("click", () => $(btn.dataset.close).classList.remove("open"));
     });
@@ -1712,9 +2164,9 @@ const firebaseConfig = {
       downloadCsv("spendenlauf-laeufer.csv", rows);
     });
 
-    // Alle Daten leeren (Batch-Chunks bis 400 Ops)
+    // Alle Daten leeren
     $("resetAllBtn").addEventListener("click", async () => {
-      if (!confirm("Wirklich ALLE Läufer und ALLE Spenden unwiderruflich löschen? Bitte vorher CSV exportieren!")) return;
+      if (!confirm("Wirklich ALLE Läufer, ALLE Spenden und das Podium unwiderruflich löschen? Bitte vorher CSV exportieren!")) return;
       if (!confirm("Letzte Bestätigung: Datenbank komplett leeren?")) return;
       try {
         const privIds = Object.keys(state.privateDonations);
@@ -1728,7 +2180,9 @@ const firebaseConfig = {
         b2.set(runnersRef, empty);
         b2.set(publicDonationsRef, empty);
         b2.set(privateAmountsRef, empty);
+        b2.set(podiumRef, { ...emptyPodium(), updatedAt: serverTimestamp() });
         await b2.commit();
+        state.podiumFormDirty = false;
         await loadData();
         showToast("Alle Daten wurden geleert.");
       } catch (err) {
@@ -1739,7 +2193,7 @@ const firebaseConfig = {
     // App starten
     if (!isConfigured) {
       $("setupBanner").style.display = "block";
-      $("setupBanner").innerHTML = "Bitte trage zuerst deine <strong>firebaseConfig</strong> im Code der <code>index.html</code> ein (siehe Einrichtungsanleitung).";
+      $("setupBanner").innerHTML = "Bitte trage zuerst deine <strong>firebaseConfig</strong> im Code der <code>index.html</code> ein.";
       $("lastUpdatedLabel").textContent = "Noch nicht mit Firebase verbunden";
     } else {
       app = initializeApp(firebaseConfig);
@@ -1748,9 +2202,11 @@ const firebaseConfig = {
       runnersRef = doc(db, "public_state", "runners");
       publicDonationsRef = doc(db, "public_state", "donations_public");
       privateAmountsRef = doc(db, "public_state", "private_amounts");
+      podiumRef = doc(db, "public_state", "podium");
 
       onAuthStateChanged(auth, (user) => {
         state.user = user;
+        state.podiumFormDirty = false;
         $("orgaLoginCard").style.display = user ? "none" : "block";
         $("orgaContent").style.display = user ? "block" : "none";
         $("authHeaderStatus").textContent = user ? `Orga: ${user.email}` : "";
